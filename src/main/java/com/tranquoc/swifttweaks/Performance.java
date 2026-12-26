@@ -26,7 +26,7 @@ public final class Performance {
 		return strained(level.getServer()) && level.getRandom().nextInt(4) != 0;
 	}
 
-	// Quái và thú ở xa chỉ "suy nghĩ" một phần tư số nhịp. Rơi, trôi, bị đẩy, lớn lên, biến mất vẫn như thường.
+	// Quái và thú ở xa chỉ "suy nghĩ" và xô đẩy nhau một phần tư số nhịp. Đi, rơi, trôi, lớn lên, biến mất vẫn như thường.
 	public static boolean skipThinking(Mob mob) {
 		if (!Feature.LAZY_MOBS.on() || (mob.tickCount + mob.getId()) % LAZY_INTERVAL == 0 || !(mob.level() instanceof ServerLevel level)) {
 			return false;

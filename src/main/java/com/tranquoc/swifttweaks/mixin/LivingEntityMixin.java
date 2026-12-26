@@ -4,10 +4,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.tranquoc.swifttweaks.Drops;
 import com.tranquoc.swifttweaks.Feature;
+import com.tranquoc.swifttweaks.Performance;
 import com.tranquoc.swifttweaks.Travel;
 import java.util.function.Consumer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -21,6 +23,14 @@ public abstract class LivingEntityMixin {
 	@Inject(method = "onBelowWorld", at = @At("HEAD"), cancellable = true)
 	private void swifttweaks$totemInTheVoid(CallbackInfo ci) {
 		if ((Object) this instanceof ServerPlayer player && Travel.rescue(player)) {
+			ci.cancel();
+		}
+	}
+
+	// Quái ở xa đang nghỉ thì cũng khỏi tính xô đẩy với con bên cạnh.
+	@Inject(method = "pushEntities", at = @At("HEAD"), cancellable = true)
+	private void swifttweaks$noCrowding(CallbackInfo ci) {
+		if ((Object) this instanceof Mob mob && Performance.skipThinking(mob)) {
 			ci.cancel();
 		}
 	}
