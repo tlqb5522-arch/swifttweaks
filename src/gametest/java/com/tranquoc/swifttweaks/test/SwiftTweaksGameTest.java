@@ -419,4 +419,32 @@ public class SwiftTweaksGameTest {
 		mob.tickCount = tick;
 		return skipped;
 	}
+
+	// Nhịp dựng giao diện: 60 khung hình thì dựng khoảng một nửa, máy chậm hơn nhịp thì khung nào cũng dựng.
+	@GameTest
+	public void hudPace(GameTestHelper helper) {
+		helper.assertTrue(Math.abs(rebuilt(60, 30, true) - 300) < 12, "60 khung hình: " + rebuilt(60, 30, true));
+		helper.assertTrue(Math.abs(rebuilt(45, 30, true) - 300) < 12, "45 khung hình: " + rebuilt(45, 30, true));
+		helper.assertTrue(rebuilt(25, 30, true) == 250, "Máy chậm mà vẫn bỏ khung");
+		helper.assertTrue(rebuilt(60, 30, false) == 600, "Không có bản cũ thì phải dựng");
+		// Vừa đóng một màn hình mở lâu: giao diện không được đứng hình quá một nhịp.
+		var pace = new com.tranquoc.swifttweaks.client.HudPace();
+		long now = 1_000_000_000L;
+		for (int i = 0; i < 600; i++, now += 16_000_000L) {
+			pace.reuse(now, 30, false);
+		}
+		helper.assertTrue(!pace.reuse(now + 34_000_000L, 30, true), "Giao diện đứng hình sau khi đóng màn hình");
+		helper.succeed();
+	}
+
+	private static int rebuilt(int fps, int rate, boolean steady) {
+		var pace = new com.tranquoc.swifttweaks.client.HudPace();
+		int count = 0;
+		for (int frame = 0; frame < fps * 10; frame++) {
+			if (!pace.reuse(1_000_000_000L + frame * 1_000_000_000L / fps, rate, steady && frame > 0)) {
+				count++;
+			}
+		}
+		return count;
+	}
 }

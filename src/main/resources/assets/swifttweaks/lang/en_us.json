@@ -61,6 +61,8 @@
 	"swifttweaks.feature.arrowCleanup.hint": "Arrows that cannot be picked up vanish after 10 seconds instead of 60.",
 	"swifttweaks.feature.loadGuard": "Load guard",
 	"swifttweaks.feature.loadGuard.hint": "When the game cannot keep up, fewer mobs spawn and distant mobs rest sooner, until it recovers.",
+	"swifttweaks.feature.hudSaver": "HUD saver",
+	"swifttweaks.feature.hudSaver.hint": "While playing, the hotbar, hearts, minimap and other overlays are rebuilt about 30 times a second instead of every frame. Screens are unaffected.",
 	"swifttweaks.group.nature": "Farming",
 	"swifttweaks.group.survival": "Survival",
 	"swifttweaks.group.items": "Items",
