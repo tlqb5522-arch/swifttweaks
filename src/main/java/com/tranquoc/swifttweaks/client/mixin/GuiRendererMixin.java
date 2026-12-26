@@ -43,13 +43,8 @@ public abstract class GuiRendererMixin {
 		}
 		if (HudSaver.reusing()) {
 			try {
-				if (swifttweaks$texturesOpen()) {
-					RenderSystem.resizeAllAutoStorageIndexBuffers();
-					draw();
-				} else {
-					// Có mod vừa đóng một ảnh đang dùng: bỏ bản cũ, khung hình sau dựng lại.
-					swifttweaks$release();
-				}
+				RenderSystem.resizeAllAutoStorageIndexBuffers();
+				draw();
 			} catch (RuntimeException problem) {
 				HudSaver.giveUp(problem);
 				swifttweaks$release();
@@ -70,6 +65,8 @@ public abstract class GuiRendererMixin {
 		return renderState == Minecraft.getInstance().gameRenderer.gameRenderState().guiRenderState;
 	}
 
+	// Hỏi lúc còn kịp dựng mới. Chỉ xét khung nhìn, đúng như game xét lúc vẽ: ảnh đã đóng mà khung nhìn còn mở thì vẫn dùng được
+	// (ảnh ánh sáng của chữ là vậy).
 	@Unique
 	private boolean swifttweaks$texturesOpen() {
 		for (Object draw : draws) {
@@ -83,7 +80,7 @@ public abstract class GuiRendererMixin {
 
 	@Unique
 	private static boolean swifttweaks$closed(GpuTextureView view) {
-		return view != null && (view.isClosed() || view.texture().isClosed());
+		return view != null && view.isClosed();
 	}
 
 	@Unique
@@ -101,6 +98,7 @@ public abstract class GuiRendererMixin {
 			return true;
 		}
 		HudSaver.setKept(HudSaver.keep() && !draws.isEmpty() && firstDrawIndexAfterBlur >= draws.size());
+		HudSaver.usable = this::swifttweaks$texturesOpen;
 		return !HudSaver.kept();
 	}
 
