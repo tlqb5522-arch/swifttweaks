@@ -10,7 +10,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `campfireHeals` | Lửa trại hồi máu | Người chơi, thú và bạn đồng hành đứng gần Lửa trại đang cháy được hồi máu dần. |
 | `campfireRepelsMonsters` | Lửa trại xua quái | Quái không tự sinh ra gần Lửa trại đang cháy; quái đứng sát lúc đặt thì bốc cháy. |
 | `anvilRepair` | Vá Cái đe | Cầm Thỏi sắt bấm vào Cái đe nứt để vá một nấc. |
-| `freeAnvil` | Đe không tốn kinh nghiệm | Sửa, đổi tên, ghép phù phép ở Cái đe miễn phí, không còn "Quá đắt!". |
+| `cheapAnvil` | Đe tốn ít kinh nghiệm | Sửa, đổi tên, ghép phù phép ở Cái đe chỉ tốn 1 đến 3 cấp, không còn "Quá đắt!". |
 | `protectionsTogether` | Ghép phù phép giáp | Protection, Fire Protection, Blast Protection, Projectile Protection ở chung được trên một món giáp. |
 | `swordEnchantmentsTogether` | Ghép phù phép kiếm | Sharpness, Smite, Bane of Arthropods ở chung được trên một vũ khí. |
 | `infinityWithMending` | Infinity + Mending | Cung có được cả hai phù phép này. |
@@ -22,7 +22,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `durabilityTooltip` | Độ bền trong chú thích | Thêm dòng độ bền khi rê chuột vào vật phẩm. |
 | `armorHud` | Khung giáp | Hiện giáp đang mặc cạnh thanh công cụ, sắp hỏng thì nhấp nháy đỏ. |
 
-Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `portalSpreadRadius` (12).
+Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `portalSpreadRadius` (12), `anvilMaxLevels` (3).
 
 Ở 26.3, `allMobLoot` tắt sẵn. Chơi mạng: các mục về luật chơi theo cấu hình của máy chủ.
 

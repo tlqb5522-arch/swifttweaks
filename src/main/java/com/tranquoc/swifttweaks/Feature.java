@@ -10,7 +10,7 @@ public enum Feature {
 	CAMPFIRE_HEALS("campfireHeals", "healingcampfire"),
 	CAMPFIRE_REPELS_MONSTERS("campfireRepelsMonsters", "nohostilesaroundcampfire"),
 	ANVIL_REPAIR("anvilRepair", "anvilrestoration"),
-	FREE_ANVIL("freeAnvil", "no-xp-anvils"),
+	CHEAP_ANVIL("cheapAnvil", "no-xp-anvils"),
 	PROTECTIONS_TOGETHER("protectionsTogether", "mr_compatible_protectionenchantments"),
 	SWORD_ENCHANTMENTS_TOGETHER("swordEnchantmentsTogether", "mr_compatible_swordenchantments"),
 	INFINITY_WITH_MENDING("infinityWithMending", "mr_mending_infinitybyuiinpui"),

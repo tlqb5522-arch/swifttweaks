@@ -85,7 +85,7 @@ public class SwiftTweaksGameTest {
 	}
 
 	@GameTest
-	public void enchantmentsShareAndAnvilIsFree(GameTestHelper helper) {
+	public void enchantmentsShareAndAnvilIsCheap(GameTestHelper helper) {
 		var sharpness = enchantment(helper, Enchantments.SHARPNESS);
 		var smite = enchantment(helper, Enchantments.SMITE);
 		helper.assertTrue(Enchantment.areCompatible(sharpness, smite), "Sharpness + Smite");
@@ -107,9 +107,28 @@ public class SwiftTweaksGameTest {
 		menu.getSlot(1).set(second);
 		menu.createResult();
 		helper.assertTrue(menu.getSlot(2).hasItem(), "Result even past 40 levels");
-		helper.assertTrue(menu.getCost() == 0 && menu.getSlot(2).mayPickup(player), "Free for a player with no levels");
+		int merge = menu.getCost();
+		helper.assertTrue(merge >= 1 && merge <= 3, "1 to 3 levels, got " + merge);
+		helper.assertTrue(!menu.getSlot(2).mayPickup(player), "Still needs levels");
+		player.giveExperienceLevels(merge);
+		helper.assertTrue(menu.getSlot(2).mayPickup(player), "Enough levels");
 		ItemStack out = menu.getSlot(2).getItem();
 		helper.assertTrue(out.getEnchantments().getLevel(sharpness) == 5 && out.getEnchantments().getLevel(smite) == 5, "Both kept: " + out.getEnchantments());
+		menu.getSlot(2).onTake(player, out);
+		helper.assertTrue(player.experienceLevel == 0, "Levels are spent, left " + player.experienceLevel);
+
+		// Đổi tên, sửa món đã qua đe nhiều lần: vẫn 1 cấp.
+		ItemStack worn = new ItemStack(Items.IRON_PICKAXE);
+		worn.setDamageValue(200);
+		worn.set(net.minecraft.core.component.DataComponents.REPAIR_COST, 1023);
+		menu.getSlot(0).set(worn);
+		menu.getSlot(1).set(new ItemStack(Items.IRON_INGOT, 4));
+		menu.createResult();
+		helper.assertTrue(menu.getSlot(2).hasItem() && menu.getCost() == 1, "Repair costs 1, got " + menu.getCost());
+		menu.getSlot(1).set(ItemStack.EMPTY);
+		menu.setItemName("Cuốc cũ");
+		menu.createResult();
+		helper.assertTrue(menu.getSlot(2).hasItem() && menu.getCost() == 1, "Rename costs 1, got " + menu.getCost());
 		helper.succeed();
 	}
 
