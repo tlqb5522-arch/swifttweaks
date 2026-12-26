@@ -9,6 +9,7 @@ import com.tranquoc.swifttweaks.Performance;
 import com.tranquoc.swifttweaks.PortalSpread;
 import com.tranquoc.swifttweaks.Saplings;
 import com.tranquoc.swifttweaks.Travel;
+import com.tranquoc.swifttweaks.Treasures;
 import com.tranquoc.swifttweaks.TweaksConfig;
 import java.util.List;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -16,8 +17,10 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
@@ -33,6 +36,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
@@ -446,5 +450,39 @@ public class SwiftTweaksGameTest {
 			}
 		}
 		return count;
+	}
+
+	private static ItemEntity treasure(GameTestHelper helper, Vec3 at, int count) {
+		ItemStack head = new ItemStack(Items.PLAYER_HEAD, count);
+		CompoundTag tag = new CompoundTag();
+		tag.putBoolean("treasure", true);
+		head.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+		ItemEntity item = new ItemEntity(helper.getLevel(), at.x, at.y, at.z, head, 0, 0, 0);
+		item.setNeverPickUp();
+		helper.getLevel().addFreshEntity(item);
+		return item;
+	}
+
+	// Kho báu của Mine Treasure rơi cùng một ô thì mỗi cái ra một ô riêng; bị xếp chồng thì tách ra.
+	@GameTest
+	public void treasuresGetTheirOwnBlock(GameTestHelper helper) {
+		Treasures.listen();
+		for (int x = 0; x < 7; x++) {
+			for (int z = 0; z < 7; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+			}
+		}
+		Vec3 at = Vec3.atCenterOf(helper.absolutePos(new BlockPos(3, 2, 3)));
+		ItemEntity first = treasure(helper, at, 1);
+		ItemEntity second = treasure(helper, at, 2);
+		helper.assertTrue(first.position().equals(at), "The first one stays where it dropped");
+		helper.assertTrue(!second.blockPosition().equals(first.blockPosition()), "The second one moves away");
+		helper.assertTrue(second.getItem().getCount() == 1, "A stack is split");
+		helper.runAfterDelay(2, () -> {
+			long cells = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(first.blockPosition()).inflate(3)).stream()
+					.filter(item -> item.getItem().is(Items.PLAYER_HEAD)).map(ItemEntity::blockPosition).distinct().count();
+			helper.assertTrue(cells == 3, "Three treasures, three blocks, got " + cells);
+			helper.succeed();
+		});
 	}
 }

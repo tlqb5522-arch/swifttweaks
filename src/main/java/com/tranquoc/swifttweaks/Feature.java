@@ -40,7 +40,10 @@ public enum Feature {
 	LOAD_GUARD(Group.PERFORMANCE, "loadGuard", "servercore"),
 
 	// 0.3.0
-	HUD_SAVER(Group.PERFORMANCE, "hudSaver", "exordium");
+	HUD_SAVER(Group.PERFORMANCE, "hudSaver", "exordium"),
+
+	// 0.3.3
+	TREASURE_FIX(Group.ITEMS, "treasureFix");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {
