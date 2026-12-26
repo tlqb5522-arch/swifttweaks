@@ -43,7 +43,10 @@ public enum Feature {
 	HUD_SAVER(Group.PERFORMANCE, "hudSaver", "exordium"),
 
 	// 0.3.3
-	TREASURE_FIX(Group.ITEMS, "treasureFix");
+	TREASURE_FIX(Group.ITEMS, "treasureFix"),
+
+	// 0.3.4
+	SUBTITLES_ABOVE(Group.SCREEN, "subtitlesAbove");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {

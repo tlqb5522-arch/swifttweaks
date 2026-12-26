@@ -7,7 +7,8 @@
 		"GuiDrawAccessor",
 		"GuiGraphicsExtractorMixin",
 		"GuiRendererMixin",
-		"MinecraftMixin"
+		"MinecraftMixin",
+		"SubtitleOverlayMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

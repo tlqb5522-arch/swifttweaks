@@ -63,6 +63,8 @@
 	"swifttweaks.feature.loadGuard.hint": "When the game cannot keep up, fewer mobs spawn and distant mobs rest sooner, until it recovers.",
 	"swifttweaks.feature.treasureFix": "Mine Treasure fix",
 	"swifttweaks.feature.treasureFix.hint": "With Mine Treasure: treasures that drop on the same block each get their own spot, so high tiers no longer show the wrong look, stay closed or linger. Companions can dig treasure up too.",
+	"swifttweaks.feature.subtitlesAbove": "Subtitles above hunger",
+	"swifttweaks.feature.subtitlesAbove.hint": "When the window is small and sound subtitles would cover the hunger bar, they move up.",
 	"swifttweaks.feature.hudSaver": "HUD saver",
 	"swifttweaks.feature.hudSaver.hint": "While playing, the hotbar, hearts, minimap and other overlays are rebuilt about 30 times a second instead of every frame. Screens are unaffected.",
 	"swifttweaks.group.nature": "Farming",
