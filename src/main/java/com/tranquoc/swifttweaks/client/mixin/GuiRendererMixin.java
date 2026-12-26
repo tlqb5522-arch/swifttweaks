@@ -36,6 +36,9 @@ public abstract class GuiRendererMixin {
 	@Shadow
 	private void draw() {}
 
+	@Shadow
+	public abstract void endFrame();
+
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
 	private void swifttweaks$drawAgain(CallbackInfo info) {
 		if (!swifttweaks$main()) {
@@ -89,6 +92,7 @@ public abstract class GuiRendererMixin {
 		vertexBuffer.endDraw();
 		vertexBuffer.endFrame();
 		draws.clear();
+		endFrame();
 	}
 
 	// Giữ hay trả quyết định một lần ở đây; hai chỗ dưới làm theo. Có lớp làm mờ nền thì không giữ, vì vẽ lại là mờ chồng lên mờ.
