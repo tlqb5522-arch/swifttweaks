@@ -2,6 +2,11 @@
 	"required": true,
 	"package": "com.tranquoc.swifttweaks.client.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": ["GuiGraphicsExtractorMixin"],
-	"injectors": { "defaultRequire": 1 }
+	"client": [
+		"GuiGraphicsExtractorMixin",
+		"MinecraftMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }

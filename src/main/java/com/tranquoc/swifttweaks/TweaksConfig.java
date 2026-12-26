@@ -24,6 +24,15 @@ public final class TweaksConfig {
 	// Mỗi lần dùng đe tốn nhiều nhất chừng này cấp.
 	public static int anvilMaxLevels = 3;
 
+	// Đi trên Đường mòn nhanh hơn chừng này phần trăm.
+	public static int pathSpeedPercent = 20;
+	// Cây non nằm trên đất chừng này giây thì tự bén rễ.
+	public static int selfPlantingSeconds = 30;
+	// Quái, thú cách mọi người chơi xa hơn chừng này khối thì bớt "suy nghĩ".
+	public static int lazyMobRange = 48;
+	// Vật phẩm rơi gần nhau trong tầm này (khối) thì gộp chồng; game gốc là nửa khối.
+	public static double itemMergeRadius = 1.5;
+
 	private TweaksConfig() {}
 
 	static {
@@ -63,6 +72,10 @@ public final class TweaksConfig {
 					campfireHealRadius = number(json, "campfireHealRadius", campfireHealRadius, 48);
 					campfireRepelRadius = number(json, "campfireRepelRadius", campfireRepelRadius, 128);
 					portalSpreadRadius = number(json, "portalSpreadRadius", portalSpreadRadius, 32);
+					pathSpeedPercent = number(json, "pathSpeedPercent", pathSpeedPercent, 100);
+					selfPlantingSeconds = number(json, "selfPlantingSeconds", selfPlantingSeconds, 280);
+					lazyMobRange = number(json, "lazyMobRange", lazyMobRange, 128);
+					itemMergeRadius = json.has("itemMergeRadius") ? Math.clamp(json.get("itemMergeRadius").getAsDouble(), 0.5, 4.0) : itemMergeRadius;
 					anvilMaxLevels = Math.max(1, number(json, "anvilMaxLevels", anvilMaxLevels, 39));
 				}
 			} catch (IOException | RuntimeException e) {
@@ -84,6 +97,10 @@ public final class TweaksConfig {
 		json.addProperty("campfireHealRadius", campfireHealRadius);
 		json.addProperty("campfireRepelRadius", campfireRepelRadius);
 		json.addProperty("portalSpreadRadius", portalSpreadRadius);
+		json.addProperty("pathSpeedPercent", pathSpeedPercent);
+		json.addProperty("selfPlantingSeconds", selfPlantingSeconds);
+		json.addProperty("lazyMobRange", lazyMobRange);
+		json.addProperty("itemMergeRadius", itemMergeRadius);
 		json.addProperty("anvilMaxLevels", anvilMaxLevels);
 		try (Writer writer = Files.newBufferedWriter(file())) {
 			GSON.toJson(json, writer);
