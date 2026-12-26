@@ -1,21 +1,32 @@
 package com.tranquoc.swifttweaks.test;
 
 import com.tranquoc.swifttweaks.Campfires;
+import com.tranquoc.swifttweaks.Experience;
 import com.tranquoc.swifttweaks.Feature;
+import com.tranquoc.swifttweaks.HandRefill;
 import com.tranquoc.swifttweaks.Harvest;
+import com.tranquoc.swifttweaks.Performance;
 import com.tranquoc.swifttweaks.PortalSpread;
+import com.tranquoc.swifttweaks.Saplings;
+import com.tranquoc.swifttweaks.Travel;
 import com.tranquoc.swifttweaks.TweaksConfig;
 import java.util.List;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -28,8 +39,14 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class SwiftTweaksGameTest {
 	private static int drops(GameTestHelper helper, Item item) {
@@ -65,7 +82,7 @@ public class SwiftTweaksGameTest {
 		var husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(1, 2, 3));
 		var player = helper.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
-		player.setPos(helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 2, 4.5)));
+		player.setPos(helper.absoluteVec(new Vec3(4.5, 2, 4.5)));
 		helper.runAfterDelay(2, () -> {
 			Campfires.heal(level, helper.absolutePos(fire));
 			helper.assertTrue(cow.hasEffect(MobEffects.REGENERATION), "Cow regenerates");
@@ -221,5 +238,185 @@ public class SwiftTweaksGameTest {
 		TweaksConfig.set(Feature.RAW_NETHER_GOLD, true);
 		helper.assertTrue(drops.stream().allMatch(s -> s.is(Items.GOLD_NUGGET)), "Vanilla nuggets when off, got " + drops);
 		helper.succeed();
+	}
+
+	private static BlockHitResult hit(BlockPos pos) {
+		return new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
+	}
+
+	@GameTest
+	public void laddersExtendDown(GameTestHelper helper) {
+		var player = helper.makeMockPlayer(GameType.SURVIVAL);
+		for (int y = 1; y <= 5; y++) {
+			helper.setBlock(new BlockPos(3, y, 4), Blocks.STONE);
+		}
+		BlockPos top = new BlockPos(3, 5, 3);
+		helper.setBlock(top, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.NORTH));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.LADDER, 3));
+		for (int i = 0; i < 3; i++) {
+			UseBlockCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND, hit(helper.absolutePos(top)));
+		}
+		helper.assertBlockPresent(Blocks.LADDER, new BlockPos(3, 4, 3));
+		helper.assertBlockPresent(Blocks.LADDER, new BlockPos(3, 2, 3));
+		helper.assertTrue(player.getMainHandItem().isEmpty(), "Three ladders used");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void farmlandSurvivesJumping(GameTestHelper helper) {
+		BlockPos field = new BlockPos(2, 2, 2);
+		helper.setBlock(field, Blocks.FARMLAND);
+		var cow = helper.spawnWithNoFreeWill(EntityTypes.COW, field.above());
+		BlockPos at = helper.absolutePos(field);
+		var state = helper.getLevel().getBlockState(at);
+		for (int i = 0; i < 20; i++) {
+			state.getBlock().fallOn(helper.getLevel(), state, at, cow, 8.0);
+		}
+		helper.assertBlockPresent(Blocks.FARMLAND, field);
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 200)
+	public void doorsPairAndItemsMerge(GameTestHelper helper) {
+		var player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos left = new BlockPos(2, 2, 2);
+		BlockPos right = left.east(); // cửa quay mặt về Bắc: cánh bản lề trái ở phía Tây
+		for (BlockPos pos : List.of(left, right)) {
+			helper.setBlock(pos.below(), Blocks.STONE);
+			var door = Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, Direction.NORTH).setValue(DoorBlock.HINGE, pos == left ? DoorHingeSide.LEFT : DoorHingeSide.RIGHT);
+			helper.getLevel().setBlock(helper.absolutePos(pos), door, 2 | 16);
+			helper.getLevel().setBlock(helper.absolutePos(pos.above()), door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), 2 | 16);
+		}
+		BlockPos at = helper.absolutePos(left);
+		helper.getLevel().getBlockState(at).useWithoutItem(helper.getLevel(), player, hit(at));
+		helper.assertBlockProperty(left, DoorBlock.OPEN, true);
+		helper.assertBlockProperty(right, DoorBlock.OPEN, true);
+		helper.getLevel().getBlockState(at).useWithoutItem(helper.getLevel(), player, hit(at));
+		helper.assertBlockProperty(right, DoorBlock.OPEN, false);
+
+		helper.setBlock(new BlockPos(5, 1, 5), Blocks.STONE);
+		helper.setBlock(new BlockPos(6, 1, 5), Blocks.STONE);
+		helper.spawnItem(Items.IRON_INGOT, 5.2F, 2.0F, 5.5F);
+		helper.spawnItem(Items.IRON_INGOT, 6.3F, 2.0F, 5.5F);
+		helper.succeedWhen(() -> helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(new BlockPos(5, 2, 5))).inflate(2.0), e -> e.getItem().is(Items.IRON_INGOT)).size() == 1, "Merged into one stack"));
+	}
+
+	@GameTest
+	public void saplingTakesRootOnce(GameTestHelper helper) {
+		for (int x = 1; x <= 6; x++) {
+			for (int z = 1; z <= 6; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), Blocks.GRASS_BLOCK);
+			}
+		}
+		var a = helper.spawnItem(Items.OAK_SAPLING, 2.5F, 2.0F, 2.5F);
+		var b = helper.spawnItem(Items.BIRCH_SAPLING, 3.5F, 2.0F, 3.5F);
+		helper.runAfterDelay(10, () -> {
+			Saplings.settle(a, 100);
+			helper.assertBlockPresent(Blocks.AIR, new BlockPos(2, 2, 2));
+			Saplings.settle(a, 620);
+			helper.assertBlockPresent(Blocks.OAK_SAPLING, new BlockPos(2, 2, 2));
+			helper.assertTrue(a.isRemoved(), "Item used up");
+			Saplings.settle(b, 620);
+			helper.assertBlockPresent(Blocks.AIR, new BlockPos(3, 2, 3));
+			helper.succeed();
+		});
+	}
+
+	@GameTest
+	public void experienceGoesIntoBottles(GameTestHelper helper) {
+		var player = helper.makeMockPlayer(GameType.SURVIVAL);
+		BlockPos table = new BlockPos(2, 2, 2);
+		helper.setBlock(table, Blocks.ENCHANTING_TABLE);
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE, 20));
+		player.giveExperiencePoints(1000);
+		int before = Experience.points(player);
+		helper.assertTrue(Math.abs(before - 1000) <= 1, "Points add up: " + before);
+		player.setShiftKeyDown(true);
+		UseBlockCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND, hit(helper.absolutePos(table)));
+		int after = Experience.points(player);
+		helper.assertTrue(player.getInventory().countItem(Items.EXPERIENCE_BOTTLE) == 20, "20 bottles");
+		helper.assertTrue(Math.abs(before - after - 20 * Experience.COST) <= 2, "Paid " + (before - after));
+		helper.succeed();
+	}
+
+	@GameTest
+	public void playerPerks(GameTestHelper helper) {
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		BlockPos ground = new BlockPos(3, 1, 3);
+		helper.setBlock(ground, Blocks.STONE);
+		player.setPos(helper.absoluteVec(new Vec3(3.5, 2, 3.5)));
+		player.setOnGround(true);
+		Travel.tick(player);
+		double normal = player.getAttributeValue(Attributes.MOVEMENT_SPEED);
+
+		// Vật tổ ở hư không
+		player.setPos(player.getX(), helper.getLevel().getMinY() - 70, player.getZ());
+		player.setOnGround(false);
+		helper.assertTrue(!Travel.rescue(player), "Nothing in hand, no rescue");
+		player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+		helper.assertTrue(Travel.rescue(player) && player.getOffhandItem().isEmpty(), "Totem spent");
+		helper.assertTrue(player.blockPosition().equals(helper.absolutePos(ground.above())), "Back on safe ground: " + player.blockPosition());
+
+		// Đường mòn
+		helper.setBlock(ground, Blocks.DIRT_PATH);
+		player.setOnGround(true);
+		Travel.tick(player);
+		helper.assertTrue(Math.abs(player.getAttributeValue(Attributes.MOVEMENT_SPEED) / normal - 1.2) < 0.001, "Path is 20% faster");
+		helper.setBlock(ground, Blocks.STONE);
+		Travel.tick(player);
+		helper.assertTrue(player.getAttributeValue(Attributes.MOVEMENT_SPEED) == normal, "Back to normal");
+
+		// Ngủ
+		player.setHealth(3.0F);
+		player.addEffect(new MobEffectInstance(MobEffects.POISON, 200));
+		player.addEffect(new MobEffectInstance(MobEffects.SPEED, 200));
+		Travel.rest(player);
+		helper.assertTrue(player.getHealth() == player.getMaxHealth() && !player.hasEffect(MobEffects.POISON) && player.hasEffect(MobEffects.SPEED), "Rested");
+
+		// Tự lấy đồ thay
+		var inventory = player.getInventory();
+		inventory.clearContent();
+		inventory.setItem(inventory.getSelectedSlot(), new ItemStack(Items.BREAD));
+		inventory.setItem(20, new ItemStack(Items.BREAD, 7));
+		HandRefill.tick(player);
+		inventory.setItem(inventory.getSelectedSlot(), ItemStack.EMPTY);
+		HandRefill.tick(player);
+		helper.assertTrue(player.getMainHandItem().isEmpty(), "Dropped, not used: no refill");
+		inventory.setItem(inventory.getSelectedSlot(), new ItemStack(Items.BREAD));
+		HandRefill.tick(player);
+		player.awardStat(Stats.ITEM_USED.get(Items.BREAD));
+		inventory.setItem(inventory.getSelectedSlot(), ItemStack.EMPTY);
+		HandRefill.tick(player);
+		helper.assertTrue(player.getMainHandItem().is(Items.BREAD) && player.getMainHandItem().getCount() == 7 && inventory.getItem(20).isEmpty(), "Eaten: refilled");
+		player.discard();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void farMobsRest(GameTestHelper helper) {
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		var cow = helper.spawn(EntityTypes.COW, new BlockPos(3, 2, 3));
+		var villager = helper.spawn(EntityTypes.VILLAGER, new BlockPos(5, 2, 5));
+		player.setPos(cow.position().add(5, 0, 0));
+		helper.assertTrue(rested(cow) == 0, "Near mobs think every tick");
+		player.setPos(cow.position().add(0, 200, 0));
+		int far = helper.getLevel().players().stream().anyMatch(p -> p != player && p.distanceTo(cow) < 48) ? -1 : rested(cow);
+		helper.assertTrue(far == 6 || far == -1, "Far mobs skip 6 of 8 ticks, got " + far);
+		helper.assertTrue(rested(villager) == 0, "Villagers are left alone");
+		player.discard();
+		helper.succeed();
+	}
+
+	private static int rested(Mob mob) {
+		int skipped = 0;
+		int tick = mob.tickCount;
+		for (int i = 0; i < 8; i++) {
+			mob.tickCount = tick + i;
+			skipped += Performance.skipThinking(mob) ? 1 : 0;
+		}
+		mob.tickCount = tick;
+		return skipped;
 	}
 }

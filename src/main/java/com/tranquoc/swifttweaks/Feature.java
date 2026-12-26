@@ -6,26 +6,51 @@ import org.jspecify.annotations.Nullable;
 // Từng mục của mod: bật tắt riêng trong config/swifttweaks.json hoặc màn hình cấu hình (Mod Menu).
 // Kèm id các mod làm việc tương tự: còn cài mod đó thì mục này tự nghỉ, khỏi chạy hai lần.
 public enum Feature {
-	RIGHT_CLICK_HARVEST("rightClickHarvest", "actuallyharvest", "rightclickharvest"),
-	CAMPFIRE_HEALS("campfireHeals", "healingcampfire"),
-	CAMPFIRE_REPELS_MONSTERS("campfireRepelsMonsters", "nohostilesaroundcampfire"),
-	ANVIL_REPAIR("anvilRepair", "anvilrestoration"),
-	CHEAP_ANVIL("cheapAnvil", "no-xp-anvils"),
-	PROTECTIONS_TOGETHER("protectionsTogether", "mr_compatible_protectionenchantments"),
-	SWORD_ENCHANTMENTS_TOGETHER("swordEnchantmentsTogether", "mr_compatible_swordenchantments"),
-	INFINITY_WITH_MENDING("infinityWithMending", "mr_mending_infinitybyuiinpui"),
-	PORTAL_SPREAD("portalSpread", "netherportalspread"),
-	CALM_CHICKENS("calmChickens", "chicken_nerf"),
-	ALL_MOB_LOOT("allMobLoot", "alllootdrops"),
-	RAW_NETHER_GOLD("rawNetherGold", "mr_nether_goldoredropsrawgold"),
-	DURABILITY_NUMBERS("durabilityNumbers", "showdurability"),
-	DURABILITY_TOOLTIP("durabilityTooltip", "durabilitytooltip"),
-	ARMOR_HUD("armorHud", "ukus-armor-hud");
+	RIGHT_CLICK_HARVEST(Group.NATURE, "rightClickHarvest", "actuallyharvest", "rightclickharvest"),
+	CAMPFIRE_HEALS(Group.SURVIVAL, "campfireHeals", "healingcampfire"),
+	CAMPFIRE_REPELS_MONSTERS(Group.SURVIVAL, "campfireRepelsMonsters", "nohostilesaroundcampfire"),
+	ANVIL_REPAIR(Group.ITEMS, "anvilRepair", "anvilrestoration"),
+	CHEAP_ANVIL(Group.ITEMS, "cheapAnvil", "no-xp-anvils"),
+	PROTECTIONS_TOGETHER(Group.ITEMS, "protectionsTogether", "mr_compatible_protectionenchantments"),
+	SWORD_ENCHANTMENTS_TOGETHER(Group.ITEMS, "swordEnchantmentsTogether", "mr_compatible_swordenchantments"),
+	INFINITY_WITH_MENDING(Group.ITEMS, "infinityWithMending", "mr_mending_infinitybyuiinpui"),
+	PORTAL_SPREAD(Group.NATURE, "portalSpread", "netherportalspread"),
+	CALM_CHICKENS(Group.NATURE, "calmChickens", "chicken_nerf"),
+	ALL_MOB_LOOT(Group.ITEMS, "allMobLoot", "alllootdrops"),
+	RAW_NETHER_GOLD(Group.ITEMS, "rawNetherGold", "mr_nether_goldoredropsrawgold"),
+	DURABILITY_NUMBERS(Group.SCREEN, "durabilityNumbers", "showdurability"),
+	DURABILITY_TOOLTIP(Group.SCREEN, "durabilityTooltip", "durabilitytooltip"),
+	ARMOR_HUD(Group.SCREEN, "armorHud", "ukus-armor-hud"),
 
+	// 0.2.0
+	SAFE_FARMLAND(Group.NATURE, "safeFarmland", "refinedtweaks"),
+	SELF_PLANTING(Group.NATURE, "selfPlanting", "refinedtweaks"),
+	DROP_LADDER(Group.SURVIVAL, "dropLadder"),
+	PATH_SPEED(Group.SURVIVAL, "pathSpeed", "pathfinder"),
+	DOUBLE_DOORS(Group.SURVIVAL, "doubleDoors", "doubledoors", "refinedtweaks"),
+	VOID_TOTEM(Group.SURVIVAL, "voidTotem"),
+	SLEEP_HEALS(Group.SURVIVAL, "sleepHeals"),
+	VOID_TRIDENT(Group.ITEMS, "voidTrident"),
+	BOTTLE_EXPERIENCE(Group.ITEMS, "bottleExperience", "refinedtweaks"),
+	HAND_REFILL(Group.ITEMS, "handRefill", "stackrefill"),
+	CUT_THROUGH(Group.SURVIVAL, "cutThrough", "cutthrough"),
+	LAZY_MOBS(Group.PERFORMANCE, "lazyMobs"),
+	ITEM_MERGING(Group.PERFORMANCE, "itemMerging"),
+	ARROW_CLEANUP(Group.PERFORMANCE, "arrowCleanup"),
+	LOAD_GUARD(Group.PERFORMANCE, "loadGuard", "servercore");
+
+	// Mỗi nhóm một thẻ trong màn hình cấu hình.
+	public enum Group {
+		NATURE, SURVIVAL, ITEMS, SCREEN, PERFORMANCE
+	}
+
+
+	public final Group group;
 	public final String key;
 	private final @Nullable String replacedBy;
 
-	Feature(String key, String... sameJob) {
+	Feature(Group group, String key, String... sameJob) {
+		this.group = group;
 		this.key = key;
 		String found = null;
 		for (String id : sameJob) {

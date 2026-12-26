@@ -21,8 +21,23 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `durabilityNumbers` | Số độ bền | Hiện độ bền còn lại ngay trên ô vật phẩm. |
 | `durabilityTooltip` | Độ bền trong chú thích | Thêm dòng độ bền khi rê chuột vào vật phẩm. |
 | `armorHud` | Khung giáp | Hiện giáp đang mặc cạnh thanh công cụ, sắp hỏng thì nhấp nháy đỏ. |
+| `safeFarmland` | Ruộng không bị giẫm nát | Người, thú, quái nhảy lên Đất ruộng cũng không làm hỏng ruộng. |
+| `selfPlanting` | Cây non tự bén rễ | Cây non rơi trên đất 30 giây không ai nhặt thì tự trồng xuống. |
+| `dropLadder` | Nối thang | Cầm Thang bấm vào Thang để nối thêm một bậc xuống dưới; hết chỗ thì nối lên trên. |
+| `pathSpeed` | Đường mòn đi nhanh | Đi trên Đường mòn nhanh hơn 20%. |
+| `doubleDoors` | Cửa đôi | Mở một cánh thì cánh kia mở theo. Khom người thì chỉ mở một cánh. |
+| `voidTotem` | Vật tổ cứu ở hư không | Cầm Vật tổ bất tử mà rơi xuống hư không thì được đưa về chỗ đứng an toàn gần nhất. |
+| `sleepHeals` | Ngủ hồi sức | Ngủ đủ giấc thì đầy máu và hết hiệu ứng xấu. |
+| `voidTrident` | Loyalty ở hư không | Đinh ba có Loyalty rơi xuống hư không vẫn quay về. |
+| `bottleExperience` | Đóng lọ kinh nghiệm | Cầm Lọ thủy tinh bấm vào Bàn phù phép, tốn 8 điểm mỗi lọ. Khom người thì đóng cả chồng. |
+| `handRefill` | Tự lấy đồ thay | Dùng hết hoặc làm vỡ món đang cầm thì món cùng loại trong túi tự ra tay. |
+| `cutThrough` | Chém xuyên cỏ | Đánh xuyên qua cỏ, hoa, cây trồng để trúng con đứng sau. |
+| `lazyMobs` | Quái ở xa bớt việc | Quái, thú cách bạn hơn 48 khối chỉ suy nghĩ một phần tư số nhịp. Trừ dân làng, thú nuôi, con có tên, trùm. |
+| `itemMerging` | Gộp đồ rơi | Đồ rơi cách nhau 1,5 khối đã gộp thành một chồng, đỡ nặng máy khi đào mạch hay đổ cây. |
+| `arrowCleanup` | Dọn mũi tên | Mũi tên không nhặt được biến mất sau 10 giây thay vì 60. |
+| `loadGuard` | Tự giảm tải | Lúc máy đuối thì quái sinh ít lại và quái ở xa nghỉ sớm hơn, tới khi máy hồi. |
 
-Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `portalSpreadRadius` (12), `anvilMaxLevels` (3).
+Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
 
 Ở 26.3, `allMobLoot` tắt sẵn. Chơi mạng: các mục về luật chơi theo cấu hình của máy chủ.
 
