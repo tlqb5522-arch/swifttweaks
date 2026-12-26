@@ -1,8 +1,8 @@
 package com.tranquoc.swifttweaks;
 
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import org.jspecify.annotations.Nullable;
 
 // Chuột phải vào cây chín: thu hoạch rồi trồng lại ngay, tốn một hạt trong số đồ rơi.
-// Bỏ qua cây đã có cách hái riêng của mod (Cà chua...) và cây cao hai khối.
+// Bỏ qua cây đã có cách hái riêng của mod (Cà chua...) và cây trồng cao hai khối.
 public final class Harvest {
 	private static final Map<Class<?>, Boolean> OWN_CLICK = new ConcurrentHashMap<>();
 
@@ -43,7 +43,7 @@ public final class Harvest {
 	public static boolean harvest(Level level, Player player, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
 		IntegerProperty age = ripeAge(state);
-		if (age == null || !player.mayBuild() || !level.mayInteract(player, pos)) {
+		if (age == null || twoBlocksTall(level, pos) || !player.mayBuild() || !level.mayInteract(player, pos)) {
 			return false;
 		}
 		if (!(level instanceof ServerLevel server)) {
@@ -69,6 +69,11 @@ public final class Harvest {
 			}
 		}
 		return true;
+	}
+
+	// Cây trồng cao hai khối kiểu riêng (Ngô, Chuối...): hái một nửa sẽ lệch nhau, để người chơi phá như thường.
+	private static boolean twoBlocksTall(Level level, BlockPos pos) {
+		return level.getBlockState(pos.above()).getBlock() instanceof CropBlock || level.getBlockState(pos.below()).getBlock() instanceof CropBlock;
 	}
 
 	// Thuộc tính tuổi nếu cây đã chín và mod này được hái; null nếu không.
