@@ -21,6 +21,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
@@ -30,6 +31,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -51,6 +53,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
 public class SwiftTweaksGameTest {
 	private static int drops(GameTestHelper helper, Item item) {
@@ -463,8 +466,15 @@ public class SwiftTweaksGameTest {
 		return item;
 	}
 
+	private static ArmorStand shell(GameTestHelper helper, BlockPos pos) {
+		ArmorStand stand = helper.spawn(EntityTypes.ARMOR_STAND, pos);
+		stand.addTag("mt.marker");
+		Treasures.watch(stand);
+		return stand;
+	}
+
 	// Kho báu của Mine Treasure rơi cùng một ô thì mỗi cái ra một ô riêng; bị xếp chồng thì tách ra.
-	@GameTest
+	@GameTest(maxTicks = 100)
 	public void treasuresGetTheirOwnBlock(GameTestHelper helper) {
 		Treasures.listen();
 		for (int x = 0; x < 7; x++) {
@@ -478,10 +488,23 @@ public class SwiftTweaksGameTest {
 		helper.assertTrue(first.position().equals(at), "The first one stays where it dropped");
 		helper.assertTrue(!second.blockPosition().equals(first.blockPosition()), "The second one moves away");
 		helper.assertTrue(second.getItem().getCount() == 1, "A stack is split");
+		// Vỏ rương kẹt từ trước (không có điểm mt.plot) thì được dọn, vỏ đang dùng thì giữ.
+		var scores = helper.getLevel().getScoreboard();
+		var plot = scores.getObjective("mt.plot");
+		if (plot == null) {
+			plot = scores.addObjective("mt.plot", ObjectiveCriteria.DUMMY, Component.literal("mt.plot"), ObjectiveCriteria.RenderType.INTEGER, false, null);
+		}
+		ArmorStand stuck = shell(helper, new BlockPos(1, 2, 1));
+		ArmorStand used = shell(helper, new BlockPos(5, 2, 5));
+		scores.getOrCreatePlayerScore(used, plot).set(0);
 		helper.runAfterDelay(2, () -> {
 			long cells = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(first.blockPosition()).inflate(3)).stream()
 					.filter(item -> item.getItem().is(Items.PLAYER_HEAD)).map(ItemEntity::blockPosition).distinct().count();
 			helper.assertTrue(cells == 3, "Three treasures, three blocks, got " + cells);
+		});
+		helper.runAfterDelay(50, () -> {
+			helper.assertTrue(stuck.isRemoved(), "The stuck shell is cleaned up");
+			helper.assertTrue(!used.isRemoved(), "The shell in use stays");
 			helper.succeed();
 		});
 	}
