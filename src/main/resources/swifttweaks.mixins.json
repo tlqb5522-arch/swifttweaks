@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.tranquoc.swifttweaks.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AnimalMixin",
+		"AnvilMenuMixin",
+		"BlockMixin",
+		"ChickenMixin",
+		"EnchantmentMixin",
+		"LivingEntityMixin",
+		"NaturalSpawnerMixin",
+		"NetherPortalBlockMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,81 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// Phiên bản Minecraft của nhánh nằm riêng trong mc.properties (master 26.3, port-26.4 26.4). .gitattributes giữ file
+// này của từng nhánh khi merge, nên gradle.properties (phiên bản mod...) dùng chung, merge không còn xung đột.
+def mcProps = new Properties()
+file("mc.properties").withInputStream { mcProps.load(it) }
+mcProps.each { key, value -> project.ext.set(key as String, value as String) }
+
+repositories {
+}
+
+// Khung rỗng của Mod Menu (src/modmenustubs): chỉ để biên dịch nút cấu hình. Không đóng gói; có Mod Menu thật thì nút mới hiện.
+sourceSets {
+	modmenustubs {
+		compileClasspath += configurations.compileClasspath
+	}
+	main {
+		compileClasspath += sourceSets.modmenustubs.output
+	}
+}
+
+loom {
+	mods {
+		"swifttweaks" {
+			sourceSet sourceSets.main
+		}
+	}
+	runs {
+		client {
+			programArgs "--username", "TranQuoc"
+		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "swifttweaks-test"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	def minecraftVersion = project.minecraft_version
+	def fabricApiMin = project.fabric_api_min
+	inputs.property "version", version
+	inputs.property "minecraft_version", minecraftVersion
+	inputs.property "fabric_api_min", fabricApiMin
+	filesMatching("fabric.mod.json") {
+		expand "version": version, "minecraft_version": minecraftVersion, "fabric_api_min": fabricApiMin
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}

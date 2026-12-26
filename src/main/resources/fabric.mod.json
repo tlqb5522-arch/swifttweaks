@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "swifttweaks",
+	"version": "${version}",
+	"name": "Swift Tweaks",
+	"description": "Many small conveniences in one mod, each with its own switch: right-click harvest, healing campfires, free anvils, armor HUD, durability numbers and more. Nhiều tiện ích nhỏ trong một mod, bật tắt riêng từng mục.",
+	"authors": ["AloneFriend"],
+	"license": "MIT",
+	"icon": "assets/swifttweaks/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.tranquoc.swifttweaks.SwiftTweaks"],
+		"client": ["com.tranquoc.swifttweaks.client.SwiftTweaksClient"],
+		"modmenu": ["com.tranquoc.swifttweaks.client.ModMenuEntry"]
+	},
+	"mixins": [
+		"swifttweaks.mixins.json",
+		{ "config": "swifttweaks.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": ">=${fabric_api_min}"
+	}
+}
