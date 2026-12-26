@@ -21,6 +21,9 @@ public final class TweaksConfig {
 	// Cổng Nether lan ra xa tối đa chừng này khối.
 	public static int portalSpreadRadius = 12;
 
+	// Mỗi lần dùng đe tốn nhiều nhất chừng này cấp.
+	public static int anvilMaxLevels = 3;
+
 	private TweaksConfig() {}
 
 	static {
@@ -60,6 +63,7 @@ public final class TweaksConfig {
 					campfireHealRadius = number(json, "campfireHealRadius", campfireHealRadius, 48);
 					campfireRepelRadius = number(json, "campfireRepelRadius", campfireRepelRadius, 128);
 					portalSpreadRadius = number(json, "portalSpreadRadius", portalSpreadRadius, 32);
+					anvilMaxLevels = Math.max(1, number(json, "anvilMaxLevels", anvilMaxLevels, 39));
 				}
 			} catch (IOException | RuntimeException e) {
 				SwiftTweaks.LOGGER.warn("Could not read {}, using defaults", file(), e);
@@ -80,6 +84,7 @@ public final class TweaksConfig {
 		json.addProperty("campfireHealRadius", campfireHealRadius);
 		json.addProperty("campfireRepelRadius", campfireRepelRadius);
 		json.addProperty("portalSpreadRadius", portalSpreadRadius);
+		json.addProperty("anvilMaxLevels", anvilMaxLevels);
 		try (Writer writer = Files.newBufferedWriter(file())) {
 			GSON.toJson(json, writer);
 		} catch (IOException e) {
