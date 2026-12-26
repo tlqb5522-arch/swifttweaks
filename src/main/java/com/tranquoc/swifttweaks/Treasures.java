@@ -60,7 +60,7 @@ public final class Treasures {
 			if (entity instanceof ItemEntity item && isTreasure(item.getItem()) && Feature.TREASURE_FIX.on()) {
 				place(level, item);
 			} else if (entity instanceof ArmorStand stand && stand.entityTags().contains("mt.marker")) {
-				stands.add(stand);
+				watch(stand);
 			}
 		});
 		ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
@@ -74,6 +74,10 @@ public final class Treasures {
 			extra.clear();
 			stands.clear();
 		});
+	}
+
+	public static void watch(ArmorStand stand) {
+		stands.add(stand);
 	}
 
 	private static boolean isTreasure(ItemStack stack) {
