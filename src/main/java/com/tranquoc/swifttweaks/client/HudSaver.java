@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.Window;
 import com.tranquoc.swifttweaks.Feature;
 import com.tranquoc.swifttweaks.SwiftTweaks;
 import com.tranquoc.swifttweaks.TweaksConfig;
+import java.util.function.BooleanSupplier;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -18,6 +19,8 @@ public final class HudSaver {
 	private static boolean reusing;
 	// Card đồ họa đang giữ một bản dùng lại được.
 	private static boolean kept;
+	// Bản đang giữ còn vẽ lại được không: có mod vừa đóng một ảnh trong đó thì phải dựng mới.
+	public static BooleanSupplier usable = () -> false;
 	private static boolean everyFrame;
 	private static int passes;
 	private static ClientLevel level;
@@ -43,7 +46,7 @@ public final class HudSaver {
 		keep = !broken && Feature.HUD_SAVER.on() && inWorld && !everyFrame && minecraft.gui.screen() == null && minecraft.gui.overlay() == null;
 		everyFrame = false;
 		passes = 0;
-		reusing = PACE.reuse(System.nanoTime(), TweaksConfig.hudRate, keep && kept && same);
+		reusing = PACE.reuse(System.nanoTime(), TweaksConfig.hudRate, keep && kept && same && usable.getAsBoolean());
 		return reusing;
 	}
 
