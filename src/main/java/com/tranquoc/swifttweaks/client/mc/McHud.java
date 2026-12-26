@@ -11,6 +11,6 @@ public final class McHud {
 	private McHud() {}
 
 	public static void afterHotbar(Identifier id, Consumer<GuiGraphicsExtractor> draw) {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, id, (graphics, delta) -> draw.accept(graphics));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, id, draw::accept);
 	}
 }
