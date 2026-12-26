@@ -36,6 +36,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `itemMerging` | Gộp đồ rơi | Đồ rơi cách nhau 1,5 khối đã gộp thành một chồng, đỡ nặng máy khi đào mạch hay đổ cây. |
 | `arrowCleanup` | Dọn mũi tên | Mũi tên không nhặt được biến mất sau 10 giây thay vì 60. |
 | `loadGuard` | Tự giảm tải | Lúc máy đuối thì quái sinh ít lại và quái ở xa nghỉ sớm hơn, tới khi máy hồi. |
+| `hudSaver` | Đỡ tải giao diện | Lúc đang chơi, thanh đồ, máu, bản đồ nhỏ… dựng lại khoảng 30 lần mỗi giây thay vì mỗi khung hình. Các màn hình mở lên thì như thường. |
 
 Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
 

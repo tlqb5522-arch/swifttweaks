@@ -3,7 +3,10 @@
 	"package": "com.tranquoc.swifttweaks.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"GameRendererMixin",
+		"GuiDrawAccessor",
 		"GuiGraphicsExtractorMixin",
+		"GuiRendererMixin",
 		"MinecraftMixin"
 	],
 	"injectors": {

@@ -61,6 +61,8 @@
 	"swifttweaks.feature.arrowCleanup.hint": "Mũi tên không nhặt được biến mất sau 10 giây thay vì 60.",
 	"swifttweaks.feature.loadGuard": "Tự giảm tải",
 	"swifttweaks.feature.loadGuard.hint": "Lúc máy đuối thì quái sinh ít lại và quái ở xa nghỉ sớm hơn, tới khi máy hồi.",
+	"swifttweaks.feature.hudSaver": "Đỡ tải giao diện",
+	"swifttweaks.feature.hudSaver.hint": "Lúc đang chơi, thanh đồ, máu, bản đồ nhỏ… dựng lại khoảng 30 lần mỗi giây thay vì mỗi khung hình. Các màn hình mở lên thì như thường.",
 	"swifttweaks.group.nature": "Trồng trọt",
 	"swifttweaks.group.survival": "Sinh tồn",
 	"swifttweaks.group.items": "Vật phẩm",

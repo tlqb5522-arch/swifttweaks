@@ -37,7 +37,10 @@ public enum Feature {
 	LAZY_MOBS(Group.PERFORMANCE, "lazyMobs"),
 	ITEM_MERGING(Group.PERFORMANCE, "itemMerging"),
 	ARROW_CLEANUP(Group.PERFORMANCE, "arrowCleanup"),
-	LOAD_GUARD(Group.PERFORMANCE, "loadGuard", "servercore");
+	LOAD_GUARD(Group.PERFORMANCE, "loadGuard", "servercore"),
+
+	// 0.3.0
+	HUD_SAVER(Group.PERFORMANCE, "hudSaver", "exordium");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {

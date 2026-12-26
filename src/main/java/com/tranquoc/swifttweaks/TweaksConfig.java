@@ -33,6 +33,9 @@ public final class TweaksConfig {
 	// Vật phẩm rơi gần nhau trong tầm này (khối) thì gộp chồng; game gốc là nửa khối.
 	public static double itemMergeRadius = 1.5;
 
+	// Lúc đang chơi, giao diện dựng lại chừng này lần mỗi giây.
+	public static int hudRate = 30;
+
 	private TweaksConfig() {}
 
 	static {
@@ -76,6 +79,7 @@ public final class TweaksConfig {
 					selfPlantingSeconds = number(json, "selfPlantingSeconds", selfPlantingSeconds, 280);
 					lazyMobRange = number(json, "lazyMobRange", lazyMobRange, 128);
 					itemMergeRadius = json.has("itemMergeRadius") ? Math.clamp(json.get("itemMergeRadius").getAsDouble(), 0.5, 4.0) : itemMergeRadius;
+					hudRate = Math.max(10, number(json, "hudRate", hudRate, 120));
 					anvilMaxLevels = Math.max(1, number(json, "anvilMaxLevels", anvilMaxLevels, 39));
 				}
 			} catch (IOException | RuntimeException e) {
@@ -101,6 +105,7 @@ public final class TweaksConfig {
 		json.addProperty("selfPlantingSeconds", selfPlantingSeconds);
 		json.addProperty("lazyMobRange", lazyMobRange);
 		json.addProperty("itemMergeRadius", itemMergeRadius);
+		json.addProperty("hudRate", hudRate);
 		json.addProperty("anvilMaxLevels", anvilMaxLevels);
 		try (Writer writer = Files.newBufferedWriter(file())) {
 			GSON.toJson(json, writer);
