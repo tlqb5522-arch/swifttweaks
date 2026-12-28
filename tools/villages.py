@@ -72,9 +72,11 @@ for r, crops in CROPS.items():
         buy[lv].append(f'{ST}farmer/{lv}/{r}_{crop}')
 for lv, v in buy.items(): tag(F, f'minecraft/tags/villager_trade/farmer/level_{lv}', v)
 
-# ---- Làng rừng nhiệt đới, đầm lầy của Repurposed Structures: thêm một lưới riêng dày hơn ----
+# ---- Làng rừng nhiệt đới, đầm lầy của Repurposed Structures: cứ mỗi ô lớn có quần xã đó thì đặt một làng (OnePerArea) ----
 V = 'more_villages'
 pack(V, 'Làng rừng nhiệt đới và đầm lầy dày hơn')
-w(V, 'data/swifttweaks/worldgen/structure_set/warm_wet_villages.json', {
-    'structures': [{'structure': 'repurposed_structures:village_' + x, 'weight': 1} for x in ('jungle', 'swamp')],
-    'placement': {'type': 'minecraft:random_spread', 'salt': 731905264, 'spacing': 20, 'separation': 8, 'exclusion_zone': {'other_set': 'minecraft:villages', 'chunk_count': 8}}})
+for i, (kind, spacing) in enumerate((('jungle', 40), ('swamp', 40))):
+    w(V, f'data/swifttweaks/worldgen/structure_set/{kind}_villages.json', {
+        'structures': [{'structure': 'repurposed_structures:village_' + kind, 'weight': 1}],
+        'placement': {'type': ST + 'one_per_area', 'salt': 731905264 + i, 'spacing': spacing, 'separation': 12, 'biomes': f'#repurposed_structures:has_structure/villages/{kind}',
+                      'avoid': ['minecraft:villages', 'repurposed_structures:villages_overworld']}})
