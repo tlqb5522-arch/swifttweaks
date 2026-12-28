@@ -39,9 +39,26 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `treasureFix` | Vá rương Mine Treasure | Có Mine Treasure: hai kho báu rơi cùng một ô thì mỗi cái một chỗ, không còn rương bậc cao sai hình, không mở được, không biến mất. Bạn đồng hành đào cũng ra kho báu. |
 | `subtitlesAbove` | Phụ đề không che thanh đói | Cửa sổ nhỏ mà khung phụ đề âm thanh đè lên thanh đói, thanh nước thì khung tự dời lên trên. |
 | `hudSaver` | Đỡ tải giao diện | Lúc đang chơi, thanh đồ, máu, bản đồ nhỏ… dựng lại khoảng 30 lần mỗi giây thay vì mỗi khung hình. Các màn hình mở lên thì như thường. |
+| `villageBooks` | Sách theo vùng | Thủ thư mỗi vùng bán sách phù phép riêng; Thủ thư bậc thầy luôn có đặc sản của vùng ở cấp cao nhất. Thỉnh thoảng có sách vùng khác, giá gấp đôi. Đổi xong phải mở lại game; dân làng đã giao dịch thì giữ nguyên. |
+| `gardenBuyers` | Nông dân mua cây của Garden | Có Garden Delight: Nông dân mỗi vùng mua ba loại nông sản hợp với vùng đó. Đổi xong phải mở lại game. |
+| `moreVillages` | Thêm làng rừng nhiệt đới, đầm lầy | Có Repurposed Structures: làng ở rừng nhiệt đới và đầm lầy dày hơn hẳn, chỉ ở vùng đất chưa khám phá. Đổi xong phải mở lại game. |
 
 Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
 
 Ở 26.3, `allMobLoot` tắt sẵn. Chơi mạng: các mục về luật chơi theo cấu hình của máy chủ.
+
+## Dân làng (`tools/villages.py` sinh dữ liệu)
+
+| Vùng | Sách thường | Đặc sản của Thủ thư bậc thầy | Nông dân mua |
+|---|---|---|---|
+| Đồng bằng | Punch, Smite, Bane of Arthropods, Density, Breach | Protection IV | đậu xanh, hành lá, đậu đũa |
+| Sa mạc | Fire Protection, Thorns, Infinity, Quick Charge, Piercing, Multishot | Efficiency V | vừng, thanh long, sắn |
+| Xavan | Knockback, Sweeping Edge, Lunge, Backstabbing | Sharpness V | mía tím, ổi, bầu |
+| Rừng taiga | Blast Protection, Fire Aspect, Flame, Channeling | Fortune III | dâu tây, cải xanh, lá chè |
+| Vùng tuyết | Aqua Affinity, Looting, Frost Walker, Luck of the Sea, Lure | Silk Touch | cải xoăn, củ cải trắng, cải xanh |
+| Rừng nhiệt đới | Feather Falling, Projectile Protection, Power, Poaching | Unbreaking III | chuối, nghệ, mít |
+| Đầm lầy | Depth Strider, Respiration, Loyalty, Impaling, Riptide | Mending | rau muống, củ sen, khoai môn |
+
+Phù phép của mod mới thêm vào thì ghi thêm vào `COMMON` trong script, không thì Thủ thư không bán.
 
 Mã viết mới, giấy phép [MIT](LICENSE).

@@ -31,6 +31,7 @@ public class SwiftTweaks implements ModInitializer {
 		Travel.register();
 		HandRefill.register();
 		Treasures.register();
+		Villages.register();
 		for (Feature feature : Feature.values()) {
 			if (feature.replacedBy() != null) {
 				LOGGER.info("{} is handled by {}, so it stays off here", feature.key, feature.replacedBy());

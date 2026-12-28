@@ -1,0 +1,38 @@
+{
+  "values": [
+    "minecraft:fire_protection",
+    "minecraft:thorns",
+    "minecraft:infinity",
+    "minecraft:quick_charge",
+    "minecraft:piercing",
+    "minecraft:multishot",
+    "minecraft:punch",
+    "minecraft:smite",
+    "minecraft:bane_of_arthropods",
+    "minecraft:density",
+    "minecraft:breach",
+    "minecraft:knockback",
+    "minecraft:sweeping_edge",
+    "minecraft:lunge",
+    {
+      "id": "farmersdelight:backstabbing",
+      "required": false
+    },
+    "minecraft:aqua_affinity",
+    "minecraft:looting",
+    "minecraft:frost_walker",
+    "minecraft:luck_of_the_sea",
+    "minecraft:lure",
+    "minecraft:depth_strider",
+    "minecraft:respiration",
+    "minecraft:loyalty",
+    "minecraft:impaling",
+    "minecraft:riptide",
+    "minecraft:blast_protection",
+    "minecraft:fire_aspect",
+    "minecraft:flame",
+    "minecraft:channeling",
+    "minecraft:binding_curse",
+    "minecraft:vanishing_curse"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "wants": {
+    "id": "gardendelight:tea_leaves",
+    "count": 22
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "xp": 20,
+  "merchant_predicate": {
+    "type": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+      "minecraft:predicates": {
+        "minecraft:villager/variant": "minecraft:taiga"
+      }
+    }
+  }
+}

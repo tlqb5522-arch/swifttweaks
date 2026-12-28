@@ -508,4 +508,39 @@ public class SwiftTweaksGameTest {
 			helper.succeed();
 		});
 	}
+
+	private static net.minecraft.world.item.trading.MerchantOffers offers(GameTestHelper helper, String region, String job, int level) {
+		var villager = helper.spawn(EntityTypes.VILLAGER, new BlockPos(3, 2, 3));
+		var access = helper.getLevel().registryAccess();
+		villager.setVillagerData(new net.minecraft.world.entity.npc.villager.VillagerData(
+				access.lookupOrThrow(Registries.VILLAGER_TYPE).getOrThrow(ResourceKey.create(Registries.VILLAGER_TYPE, net.minecraft.resources.Identifier.withDefaultNamespace(region))),
+				access.lookupOrThrow(Registries.VILLAGER_PROFESSION).getOrThrow(ResourceKey.create(Registries.VILLAGER_PROFESSION, net.minecraft.resources.Identifier.withDefaultNamespace(job))), level));
+		var offers = villager.getOffers();
+		villager.discard();
+		return offers;
+	}
+
+	// Máy chủ thử bật cả gói giao dịch thử nghiệm của game, nên chỉ xét phần của mod này: bậc thầy luôn có đặc sản cấp cao nhất,
+	// và mọi phù phép dân làng bán được trước đây vẫn có vùng bán.
+	@GameTest(maxTicks = 200)
+	public void librariansSellRegionalBooks(GameTestHelper helper) {
+		var specials = java.util.Map.of("desert", "efficiency 5", "jungle", "unbreaking 3", "plains", "protection 4", "savanna", "sharpness 5", "snow", "silk_touch 1", "swamp", "mending 1", "taiga", "fortune 3");
+		var everything = new java.util.TreeSet<String>();
+		specials.forEach((region, special) -> {
+			for (int round = 0; round < 80; round++) {
+				for (int level = 1; level <= 5; level++) {
+					for (var offer : offers(helper, region, "librarian", level)) {
+						offer.getResult().getOrDefault(DataComponents.STORED_ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY).entrySet()
+								.forEach(e -> everything.add(e.getKey().unwrapKey().orElseThrow().identifier().getPath() + " " + e.getIntValue()));
+					}
+				}
+			}
+			helper.assertTrue(everything.contains(special), "Không vùng nào bán " + special);
+		});
+		for (var enchantment : helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(net.minecraft.tags.EnchantmentTags.TRADEABLE)) {
+			String name = enchantment.unwrapKey().orElseThrow().identifier().getPath();
+			helper.assertTrue(everything.stream().anyMatch(sold -> sold.startsWith(name + " ")), "Không còn ai bán " + name);
+		}
+		helper.succeed();
+	}
 }

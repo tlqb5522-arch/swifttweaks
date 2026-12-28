@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Sách phù phép theo vùng của dân làng",
+    "min_format": 90,
+    "max_format": 9999
+  }
+}

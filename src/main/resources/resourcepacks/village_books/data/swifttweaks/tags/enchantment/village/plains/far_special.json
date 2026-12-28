@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:efficiency",
+    "minecraft:unbreaking",
+    "minecraft:sharpness",
+    "minecraft:silk_touch",
+    "minecraft:mending",
+    "minecraft:fortune"
+  ]
+}

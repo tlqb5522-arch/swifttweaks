@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:feather_falling",
+    "minecraft:projectile_protection",
+    "minecraft:power",
+    {
+      "id": "mynethersdelight:poaching",
+      "required": false
+    }
+  ]
+}
