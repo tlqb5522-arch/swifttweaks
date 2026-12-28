@@ -543,4 +543,26 @@ public class SwiftTweaksGameTest {
 		}
 		helper.succeed();
 	}
+
+	// Mỗi ô 10x10 chunk có quần xã cần tìm thì đúng một chỗ đặt; quần xã không có thì không đặt.
+	@GameTest
+	public void villagesOnePerArea(GameTestHelper helper) {
+		var level = helper.getLevel();
+		var state = level.getChunkSource().getGeneratorState();
+		String biome = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes().iterator().next().unwrapKey().orElseThrow().identifier().toString();
+		for (String wanted : java.util.List.of(biome, "minecraft:end_barrens")) {
+			var json = com.google.gson.JsonParser.parseString("{type:'swifttweaks:one_per_area',spacing:10,separation:2,salt:5,biomes:'" + wanted + "'}");
+			var placement = net.minecraft.world.level.levelgen.structure.placement.StructurePlacement.CODEC
+					.parse(level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), json).getOrThrow();
+			int found = 0;
+			for (int x = 0; x < 30; x++) {
+				for (int z = 0; z < 30; z++) {
+					found += placement.isStructureChunk(state, x, z) ? 1 : 0;
+				}
+			}
+			int expected = wanted.equals(biome) ? 9 : 0;
+			helper.assertTrue(found == expected, wanted + ": " + found + " chỗ, cần " + expected);
+		}
+		helper.succeed();
+	}
 }

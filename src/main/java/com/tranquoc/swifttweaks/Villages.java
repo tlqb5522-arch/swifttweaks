@@ -3,6 +3,8 @@ package com.tranquoc.swifttweaks;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 
 // Giao dịch và làng đều là dữ liệu của game nên mỗi mục là một gói đi kèm mod (tools/villages.py sinh ra).
@@ -11,6 +13,8 @@ final class Villages {
 	private Villages() {}
 
 	static void register() {
+		// Luôn đăng ký, kể cả khi tắt mục này: thế giới khác có thể vẫn dùng.
+		Registry.register(BuiltInRegistries.STRUCTURE_PLACEMENT, Identifier.fromNamespaceAndPath(SwiftTweaks.MOD_ID, "one_per_area"), OnePerArea.CODEC);
 		add(Feature.VILLAGE_BOOKS, "village_books");
 		// Garden Delight cũ chưa có Củ cải trắng: thiếu một vật phẩm là game không mở được thế giới.
 		if (FabricLoader.getInstance().getModContainer("gardendelight").flatMap(mod -> mod.findPath("assets/gardendelight/items/white_radish.json")).isPresent()) {

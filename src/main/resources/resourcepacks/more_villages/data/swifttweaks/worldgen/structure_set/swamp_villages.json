@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "repurposed_structures:village_swamp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "swifttweaks:one_per_area",
+    "salt": 731905265,
+    "spacing": 40,
+    "separation": 12,
+    "biomes": "#repurposed_structures:has_structure/villages/swamp",
+    "avoid": [
+      "minecraft:villages",
+      "repurposed_structures:villages_overworld"
+    ]
+  }
+}

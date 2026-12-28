@@ -61,4 +61,6 @@ Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (
 
 Phù phép của mod mới thêm vào thì ghi thêm vào `COMMON` trong script, không thì Thủ thư không bán.
 
+Làng rừng nhiệt đới và đầm lầy dùng cách đặt riêng `swifttweaks:one_per_area`: mỗi ô 40 chunk có quần xã đó thì được đúng một làng, cách làng khác ít nhất 8 chunk. Đo trên ba thế giới 26.4: làng gần nhất cách trung bình 1.000–2.600 khối.
+
 Mã viết mới, giấy phép [MIT](LICENSE).

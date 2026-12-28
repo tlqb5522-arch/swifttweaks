@@ -16,6 +16,7 @@
 		"MobMixin",
 		"NaturalSpawnerMixin",
 		"NetherPortalBlockMixin",
+		"StructureStateAccessor",
 		"ThrownTridentMixin"
 	],
 	"injectors": {
