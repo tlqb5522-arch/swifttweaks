@@ -46,11 +46,16 @@ public enum Feature {
 	TREASURE_FIX(Group.ITEMS, "treasureFix"),
 
 	// 0.3.4
-	SUBTITLES_ABOVE(Group.SCREEN, "subtitlesAbove");
+	SUBTITLES_ABOVE(Group.SCREEN, "subtitlesAbove"),
+
+	// 0.4.0
+	VILLAGE_BOOKS(Group.VILLAGE, "villageBooks"),
+	GARDEN_BUYERS(Group.VILLAGE, "gardenBuyers"),
+	MORE_VILLAGES(Group.VILLAGE, "moreVillages");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {
-		NATURE, SURVIVAL, ITEMS, SCREEN, PERFORMANCE
+		NATURE, SURVIVAL, ITEMS, VILLAGE, SCREEN, PERFORMANCE
 	}
 
 

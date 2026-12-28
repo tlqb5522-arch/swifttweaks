@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:knockback",
+    "minecraft:sweeping_edge",
+    "minecraft:lunge",
+    {
+      "id": "farmersdelight:backstabbing",
+      "required": false
+    }
+  ]
+}

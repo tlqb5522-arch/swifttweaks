@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Nông dân mua nông sản của Garden Delight",
+    "min_format": 90,
+    "max_format": 9999
+  }
+}

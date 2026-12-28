@@ -1,0 +1,39 @@
+{
+  "values": [
+    "minecraft:feather_falling",
+    "minecraft:projectile_protection",
+    "minecraft:power",
+    {
+      "id": "mynethersdelight:poaching",
+      "required": false
+    },
+    "minecraft:punch",
+    "minecraft:smite",
+    "minecraft:bane_of_arthropods",
+    "minecraft:density",
+    "minecraft:breach",
+    "minecraft:knockback",
+    "minecraft:sweeping_edge",
+    "minecraft:lunge",
+    {
+      "id": "farmersdelight:backstabbing",
+      "required": false
+    },
+    "minecraft:aqua_affinity",
+    "minecraft:looting",
+    "minecraft:frost_walker",
+    "minecraft:luck_of_the_sea",
+    "minecraft:lure",
+    "minecraft:depth_strider",
+    "minecraft:respiration",
+    "minecraft:loyalty",
+    "minecraft:impaling",
+    "minecraft:riptide",
+    "minecraft:blast_protection",
+    "minecraft:fire_aspect",
+    "minecraft:flame",
+    "minecraft:channeling",
+    "minecraft:binding_curse",
+    "minecraft:vanishing_curse"
+  ]
+}
