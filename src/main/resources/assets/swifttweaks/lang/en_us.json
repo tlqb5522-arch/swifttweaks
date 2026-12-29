@@ -4,7 +4,7 @@
 	"swifttweaks.feature.campfireHeals": "Healing campfires",
 	"swifttweaks.feature.campfireHeals.hint": "Players, animals and companions near a lit campfire regenerate.",
 	"swifttweaks.feature.campfireRepelsMonsters": "Campfires repel monsters",
-	"swifttweaks.feature.campfireRepelsMonsters.hint": "Monsters do not spawn near a lit campfire; those close by when it is placed catch fire.",
+	"swifttweaks.feature.campfireRepelsMonsters.hint": "Monsters do not spawn within 48 blocks of a lit campfire. Within 12 blocks you are safe: monsters that enter burn and flee, and those outside ignore you unless you hit them.",
 	"swifttweaks.feature.anvilRepair": "Anvil repair",
 	"swifttweaks.feature.anvilRepair.hint": "Use an Iron Ingot on a cracked anvil to fix it by one stage.",
 	"swifttweaks.feature.cheapAnvil": "Cheap anvil",

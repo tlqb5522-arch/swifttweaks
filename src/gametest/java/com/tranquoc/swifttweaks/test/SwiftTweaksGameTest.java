@@ -565,4 +565,38 @@ public class SwiftTweaksGameTest {
 		}
 		helper.succeed();
 	}
+
+	// Sát lửa trại là vùng an toàn: quái không nhắm vào người ở trong, trừ khi bị chính người đó đánh; quái có tên thì để yên.
+	@GameTest(maxTicks = 100)
+	public void campfireShelters(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos fire = new BlockPos(3, 2, 3);
+		helper.setBlock(fire.below(), Blocks.STONE);
+		helper.setBlock(fire, Blocks.CAMPFIRE);
+		var husk = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(5, 2, 3));
+		var pet = helper.spawnWithNoFreeWill(EntityTypes.HUSK, new BlockPos(1, 2, 3));
+		pet.setCustomName(net.minecraft.network.chat.Component.literal("Pet"));
+		var cow = helper.spawnWithNoFreeWill(EntityTypes.COW, new BlockPos(3, 2, 5));
+		var villager = helper.spawnWithNoFreeWill(EntityTypes.VILLAGER, new BlockPos(4, 2, 5)); // người chơi giả của game ở Sáng tạo, quái không nhắm
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		player.setPos(helper.absoluteVec(new Vec3(4.5, 2, 4.5)));
+		helper.runAfterDelay(2, () -> {
+			husk.setTarget(villager);
+			helper.assertTrue(husk.getTarget() == null, "Villager by the fire is not a target");
+			Campfires.driveOut(level, helper.absolutePos(fire));
+			helper.assertTrue(husk.isOnFire() && !cow.isOnFire() && !pet.isOnFire(), "Only the wild monster burns");
+			husk.setLastHurtByMob(villager);
+			husk.setTarget(villager);
+			helper.assertTrue(husk.getTarget() == villager, "Fights back when hit");
+			husk.setLastHurtByMob(null);
+			helper.assertTrue(husk.getTarget() == null, "Sheltered again");
+			level.setBlock(helper.absolutePos(fire), Blocks.CAMPFIRE.defaultBlockState().setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false), 3);
+			if (!Campfires.repels(level, helper.absolutePos(fire))) { // bài bên cạnh cũng có lửa trại thì không xét được
+				helper.assertTrue(husk.getTarget() == villager, "A cold campfire shelters nobody");
+			}
+			player.discard();
+			helper.succeed();
+		});
+	}
 }

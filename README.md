@@ -8,7 +8,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 |---|---|---|
 | `rightClickHarvest` | Thu hoạch chuột phải | Bấm chuột phải vào cây chín để hái rồi trồng lại ngay. |
 | `campfireHeals` | Lửa trại hồi máu | Người chơi, thú và bạn đồng hành đứng gần Lửa trại đang cháy được hồi máu dần. |
-| `campfireRepelsMonsters` | Lửa trại xua quái | Quái không tự sinh ra gần Lửa trại đang cháy; quái đứng sát lúc đặt thì bốc cháy. |
+| `campfireRepelsMonsters` | Lửa trại xua quái | Quái không tự sinh ra trong 48 khối quanh Lửa trại đang cháy. Trong 12 khối là vùng an toàn: quái vào thì cháy và bỏ chạy, quái ở ngoài không nhắm vào bạn trừ khi bạn đánh nó. |
 | `anvilRepair` | Vá Cái đe | Cầm Thỏi sắt bấm vào Cái đe nứt để vá một nấc. |
 | `cheapAnvil` | Đe tốn ít kinh nghiệm | Sửa, đổi tên, ghép phù phép ở Cái đe chỉ tốn 1 đến 3 cấp, không còn "Quá đắt!". |
 | `protectionsTogether` | Ghép phù phép giáp | Protection, Fire Protection, Blast Protection, Projectile Protection ở chung được trên một món giáp. |
@@ -43,7 +43,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `gardenBuyers` | Nông dân mua cây của Garden | Có Garden Delight: Nông dân mỗi vùng mua ba loại nông sản hợp với vùng đó. Đổi xong phải mở lại game. |
 | `moreVillages` | Thêm làng rừng nhiệt đới, đầm lầy | Có Repurposed Structures: làng ở rừng nhiệt đới và đầm lầy dày hơn hẳn, chỉ ở vùng đất chưa khám phá. Đổi xong phải mở lại game. |
 
-Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
+Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `campfireGuardRadius` (12), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
 
 Ở 26.3, `allMobLoot` tắt sẵn. Chơi mạng: các mục về luật chơi theo cấu hình của máy chủ.
 
