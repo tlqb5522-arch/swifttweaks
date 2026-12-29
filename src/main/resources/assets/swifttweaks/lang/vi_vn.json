@@ -4,7 +4,7 @@
 	"swifttweaks.feature.campfireHeals": "Lửa trại hồi máu",
 	"swifttweaks.feature.campfireHeals.hint": "Người chơi, thú và bạn đồng hành đứng gần Lửa trại đang cháy được hồi máu dần.",
 	"swifttweaks.feature.campfireRepelsMonsters": "Lửa trại xua quái",
-	"swifttweaks.feature.campfireRepelsMonsters.hint": "Quái không tự sinh ra gần Lửa trại đang cháy; quái đứng sát lúc đặt thì bốc cháy.",
+	"swifttweaks.feature.campfireRepelsMonsters.hint": "Quái không tự sinh ra trong 48 khối quanh Lửa trại đang cháy. Trong 12 khối là vùng an toàn: quái vào thì cháy và bỏ chạy, quái ở ngoài không nhắm vào bạn trừ khi bạn đánh nó.",
 	"swifttweaks.feature.anvilRepair": "Vá Cái đe",
 	"swifttweaks.feature.anvilRepair.hint": "Cầm Thỏi sắt bấm vào Cái đe nứt để vá một nấc.",
 	"swifttweaks.feature.cheapAnvil": "Đe tốn ít kinh nghiệm",

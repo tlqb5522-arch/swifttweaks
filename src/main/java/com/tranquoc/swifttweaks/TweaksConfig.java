@@ -18,6 +18,8 @@ public final class TweaksConfig {
 	// Lửa trại hồi máu trong bán kính này, chặn quái tự sinh ra trong bán kính kia (khối).
 	public static int campfireHealRadius = 12;
 	public static int campfireRepelRadius = 48;
+	// Vùng an toàn sát lửa trại: quái vào thì cháy và bỏ chạy, quái ở ngoài không nhắm vào người ở trong (0 = tắt riêng phần này).
+	public static int campfireGuardRadius = 12;
 	// Cổng Nether lan ra xa tối đa chừng này khối.
 	public static int portalSpreadRadius = 12;
 
@@ -74,6 +76,7 @@ public final class TweaksConfig {
 					}
 					campfireHealRadius = number(json, "campfireHealRadius", campfireHealRadius, 48);
 					campfireRepelRadius = number(json, "campfireRepelRadius", campfireRepelRadius, 128);
+					campfireGuardRadius = number(json, "campfireGuardRadius", campfireGuardRadius, 48);
 					portalSpreadRadius = number(json, "portalSpreadRadius", portalSpreadRadius, 32);
 					pathSpeedPercent = number(json, "pathSpeedPercent", pathSpeedPercent, 100);
 					selfPlantingSeconds = number(json, "selfPlantingSeconds", selfPlantingSeconds, 280);
@@ -100,6 +103,7 @@ public final class TweaksConfig {
 		}
 		json.addProperty("campfireHealRadius", campfireHealRadius);
 		json.addProperty("campfireRepelRadius", campfireRepelRadius);
+		json.addProperty("campfireGuardRadius", campfireGuardRadius);
 		json.addProperty("portalSpreadRadius", portalSpreadRadius);
 		json.addProperty("pathSpeedPercent", pathSpeedPercent);
 		json.addProperty("selfPlantingSeconds", selfPlantingSeconds);
