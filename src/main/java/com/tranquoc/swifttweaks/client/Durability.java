@@ -10,12 +10,15 @@ import net.minecraft.world.item.ItemStack;
 // Độ bền còn lại: số nhỏ trên ô vật phẩm và dòng trong chú thích.
 public final class Durability {
 	// Bi đông của Soulfellow Extras mượn thanh độ bền để đếm ngụm nước, không phải độ bền thật.
-	private static final Identifier CANTEEN = Identifier.fromNamespaceAndPath("soulfellow", "canteen");
+	private static boolean isCanteen(ItemStack stack) {
+		Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+		return id.getNamespace().equals("soulfellow") && id.getPath().endsWith("canteen"); // mọi bậc: canteen, iron_canteen...
+	}
 
 	private Durability() {}
 
 	static boolean shows(ItemStack stack) {
-		return stack.isDamageableItem() && !BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(CANTEEN);
+		return stack.isDamageableItem() && !isCanteen(stack);
 	}
 
 	static int left(ItemStack stack) {
