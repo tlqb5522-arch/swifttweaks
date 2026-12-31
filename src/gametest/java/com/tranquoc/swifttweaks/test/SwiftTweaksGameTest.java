@@ -26,20 +26,26 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
@@ -598,5 +604,94 @@ public class SwiftTweaksGameTest {
 			player.discard();
 			helper.succeed();
 		});
+	}
+
+	private static GrindstoneMenu grindstone(GameTestHelper helper, Player player) {
+		BlockPos at = helper.absolutePos(new BlockPos(2, 2, 2));
+		helper.getLevel().setBlock(at, Blocks.GRINDSTONE.defaultBlockState(), 3);
+		player.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 1.5);
+		return new GrindstoneMenu(1, player.getInventory(), ContainerLevelAccess.create(helper.getLevel(), at));
+	}
+
+	private static int level(GameTestHelper helper, ItemStack stack, ResourceKey<Enchantment> key) {
+		return EnchantmentHelper.getEnchantmentsForCrafting(stack).getLevel(enchantment(helper, key));
+	}
+
+	@GameTest
+	public void grindstoneMovesEnchantmentsToBook(GameTestHelper helper) {
+		var player = helper.makeMockPlayer(GameType.SURVIVAL);
+		GrindstoneMenu menu = grindstone(helper, player);
+		ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
+		sword.setDamageValue(100);
+		sword.enchant(enchantment(helper, Enchantments.SHARPNESS), 5);
+		sword.enchant(enchantment(helper, Enchantments.UNBREAKING), 3);
+		sword.enchant(enchantment(helper, Enchantments.VANISHING_CURSE), 1);
+		helper.assertTrue(menu.getSlot(1).mayPlace(new ItemStack(Items.BOOK)) && !menu.getSlot(1).mayPlace(new ItemStack(Items.PAPER)), "Books fit, paper does not");
+		menu.getSlot(0).set(sword);
+		menu.getSlot(1).set(new ItemStack(Items.BOOK, 5));
+		ItemStack book = menu.getSlot(2).getItem();
+		helper.assertTrue(book.is(Items.ENCHANTED_BOOK) && level(helper, book, Enchantments.SHARPNESS) == 5 && level(helper, book, Enchantments.UNBREAKING) == 3
+				&& level(helper, book, Enchantments.VANISHING_CURSE) == 0, "Book holds both, not the curse: " + book);
+		helper.assertTrue(!menu.getSlot(2).mayPickup(player), "Needs two levels");
+		menu.clicked(2, 0, ContainerInput.QUICK_MOVE, player);
+		helper.assertTrue(!player.getInventory().contains(new ItemStack(Items.ENCHANTED_BOOK)) && menu.getSlot(2).hasItem(), "Shift click does not get around it");
+		player.giveExperienceLevels(2);
+		menu.clicked(2, 0, ContainerInput.PICKUP, player);
+		helper.assertTrue(menu.getCarried().is(Items.ENCHANTED_BOOK) && player.experienceLevel == 0, "Took the book for two levels");
+		ItemStack left = menu.getSlot(0).getItem();
+		helper.assertTrue(left.is(Items.DIAMOND_SWORD) && left.getDamageValue() == 100 && level(helper, left, Enchantments.SHARPNESS) == 0
+				&& level(helper, left, Enchantments.VANISHING_CURSE) == 1, "Sword stays, still cursed: " + left);
+		helper.assertTrue(menu.getSlot(1).getItem().getCount() == 4 && !menu.getSlot(2).hasItem(), "One book used, nothing more to do");
+
+		// Tách sách: thứ tự hai ô ngược lại cũng được.
+		menu.setCarried(ItemStack.EMPTY);
+		menu.getSlot(1).set(book.copy());
+		menu.getSlot(0).set(new ItemStack(Items.BOOK, 3));
+		player.giveExperienceLevels(1);
+		ItemStack one = menu.getSlot(2).getItem().copy();
+		menu.clicked(2, 0, ContainerInput.QUICK_MOVE, player);
+		ItemStack other = menu.getSlot(1).getItem();
+		helper.assertTrue(EnchantmentHelper.getEnchantmentsForCrafting(one).size() == 1 && EnchantmentHelper.getEnchantmentsForCrafting(other).size() == 1
+				&& level(helper, one, Enchantments.SHARPNESS) + level(helper, other, Enchantments.SHARPNESS) == 5
+				&& level(helper, one, Enchantments.UNBREAKING) + level(helper, other, Enchantments.UNBREAKING) == 3, "Two books with one each: " + one + other);
+		helper.assertTrue(menu.getSlot(0).getItem().getCount() == 2 && !menu.getSlot(2).hasItem() && player.experienceLevel == 0, "One blank book and one level used");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void grindstoneRemovesCurses(GameTestHelper helper) {
+		var player = helper.makeMockPlayer(GameType.SURVIVAL);
+		GrindstoneMenu menu = grindstone(helper, player);
+		ItemStack boots = new ItemStack(Items.IRON_BOOTS);
+		boots.enchant(enchantment(helper, Enchantments.PROTECTION), 4);
+		boots.enchant(enchantment(helper, Enchantments.BINDING_CURSE), 1);
+		boots.enchant(enchantment(helper, Enchantments.VANISHING_CURSE), 1);
+		menu.getSlot(0).set(boots.copy());
+		menu.getSlot(1).set(new ItemStack(Items.AMETHYST_SHARD, 2));
+		player.giveExperienceLevels(5);
+		menu.clicked(2, 0, ContainerInput.PICKUP, player);
+		ItemStack clean = menu.getCarried();
+		helper.assertTrue(clean.is(Items.IRON_BOOTS) && EnchantmentHelper.getEnchantmentsForCrafting(clean).size() == 1 && level(helper, clean, Enchantments.PROTECTION) == 4, "Only the curses are gone: " + clean);
+		helper.assertTrue(menu.getSlot(0).getItem().isEmpty() && menu.getSlot(1).getItem().getCount() == 1 && player.experienceLevel == 3, "One shard, two levels");
+		menu.getSlot(0).set(clean);
+		helper.assertTrue(!menu.getSlot(2).hasItem(), "Nothing to do without a curse");
+
+		// Mài thường của game vẫn như cũ.
+		menu.getSlot(1).set(ItemStack.EMPTY);
+		menu.getSlot(0).set(boots.copy());
+		helper.assertTrue(level(helper, menu.getSlot(2).getItem(), Enchantments.PROTECTION) == 0 && level(helper, menu.getSlot(2).getItem(), Enchantments.BINDING_CURSE) == 1, "Plain grinding is unchanged");
+
+		// Đang mặc.
+		player.setItemSlot(EquipmentSlot.FEET, boots.copy());
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.AMETHYST_SHARD, 2));
+		BlockPos at = helper.absolutePos(new BlockPos(2, 2, 2));
+		BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false);
+		player.setShiftKeyDown(true);
+		UseBlockCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND, hit);
+		ItemStack worn = player.getItemBySlot(EquipmentSlot.FEET);
+		helper.assertTrue(level(helper, worn, Enchantments.BINDING_CURSE) == 0 && level(helper, worn, Enchantments.PROTECTION) == 4, "Worn boots are freed: " + worn);
+		helper.assertTrue(player.getMainHandItem().getCount() == 1 && player.experienceLevel == 1, "Shard and levels used");
+		helper.assertTrue(UseBlockCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND, hit) == InteractionResult.PASS && player.getMainHandItem().getCount() == 1, "Nothing cursed left");
+		helper.succeed();
 	}
 }

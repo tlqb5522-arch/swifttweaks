@@ -13,6 +13,7 @@ public final class SwiftTweaksClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		HudSaver.register();
+		GrindCost.register();
 		McHud.afterHotbar(Identifier.fromNamespaceAndPath(SwiftTweaks.MOD_ID, "armor"), ArmorHud::draw);
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			// F3 + H: game tự ghi dòng độ bền rồi.

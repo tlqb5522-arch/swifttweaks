@@ -25,6 +25,8 @@ public final class TweaksConfig {
 
 	// Mỗi lần dùng đe tốn nhiều nhất chừng này cấp.
 	public static int anvilMaxLevels = 3;
+	// Tách phù phép, xóa lời nguyền ở Đá mài: một cấp mỗi phù phép, nhiều nhất chừng này cấp (0 = miễn phí).
+	public static int grindMaxLevels = 3;
 
 	// Đi trên Đường mòn nhanh hơn chừng này phần trăm.
 	public static int pathSpeedPercent = 20;
@@ -84,6 +86,7 @@ public final class TweaksConfig {
 					itemMergeRadius = json.has("itemMergeRadius") ? Math.clamp(json.get("itemMergeRadius").getAsDouble(), 0.5, 4.0) : itemMergeRadius;
 					hudRate = Math.max(10, number(json, "hudRate", hudRate, 120));
 					anvilMaxLevels = Math.max(1, number(json, "anvilMaxLevels", anvilMaxLevels, 39));
+					grindMaxLevels = number(json, "grindMaxLevels", grindMaxLevels, 39);
 				}
 			} catch (IOException | RuntimeException e) {
 				SwiftTweaks.LOGGER.warn("Could not read {}, using defaults", file(), e);
@@ -111,6 +114,7 @@ public final class TweaksConfig {
 		json.addProperty("itemMergeRadius", itemMergeRadius);
 		json.addProperty("hudRate", hudRate);
 		json.addProperty("anvilMaxLevels", anvilMaxLevels);
+		json.addProperty("grindMaxLevels", grindMaxLevels);
 		try (Writer writer = Files.newBufferedWriter(file())) {
 			GSON.toJson(json, writer);
 		} catch (IOException e) {

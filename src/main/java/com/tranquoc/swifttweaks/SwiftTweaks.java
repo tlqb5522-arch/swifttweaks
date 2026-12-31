@@ -25,6 +25,7 @@ public class SwiftTweaks implements ModInitializer {
 		Harvest.register();
 		Campfires.register();
 		Anvils.register();
+		Grinding.register();
 		Drops.register();
 		Ladders.register();
 		Experience.register();

@@ -51,7 +51,11 @@ public enum Feature {
 	// 0.4.0
 	VILLAGE_BOOKS(Group.VILLAGE, "villageBooks"),
 	GARDEN_BUYERS(Group.VILLAGE, "gardenBuyers"),
-	MORE_VILLAGES(Group.VILLAGE, "moreVillages");
+	MORE_VILLAGES(Group.VILLAGE, "moreVillages"),
+
+	// 0.5.0
+	GRIND_TO_BOOK(Group.ITEMS, "grindToBook", "grindenchantments"),
+	GRIND_CURSES(Group.ITEMS, "grindCurses");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {

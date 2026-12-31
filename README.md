@@ -11,6 +11,8 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `campfireRepelsMonsters` | Lửa trại xua quái | Quái không tự sinh ra trong 48 khối quanh Lửa trại đang cháy. Trong 12 khối là vùng an toàn: quái vào thì cháy và bỏ chạy, quái ở ngoài không nhắm vào bạn trừ khi bạn đánh nó. |
 | `anvilRepair` | Vá Cái đe | Cầm Thỏi sắt bấm vào Cái đe nứt để vá một nấc. |
 | `cheapAnvil` | Đe tốn ít kinh nghiệm | Sửa, đổi tên, ghép phù phép ở Cái đe chỉ tốn 1 đến 3 cấp, không còn "Quá đắt!". |
+| `grindToBook` | Tách phù phép ra sách | Đá mài: món có phù phép + Sách thì chuyển hết phù phép sang sách, món đồ vẫn còn. Sách phù phép + Sách thì tách phù phép đầu tiên ra. |
+| `grindCurses` | Xóa lời nguyền | Đá mài: món bị nguyền + Mảnh thạch anh tím thì mất lời nguyền, phù phép khác giữ nguyên. Đồ đang mặc không cởi được thì khom người, cầm Mảnh thạch anh tím bấm vào Đá mài. |
 | `protectionsTogether` | Ghép phù phép giáp | Protection, Fire Protection, Blast Protection, Projectile Protection ở chung được trên một món giáp. |
 | `swordEnchantmentsTogether` | Ghép phù phép kiếm | Sharpness, Smite, Bane of Arthropods ở chung được trên một vũ khí. |
 | `infinityWithMending` | Infinity + Mending | Cung có được cả hai phù phép này. |
@@ -43,7 +45,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `gardenBuyers` | Nông dân mua cây của Garden | Có Garden Delight: Nông dân mỗi vùng mua ba loại nông sản hợp với vùng đó. Đổi xong phải mở lại game. |
 | `moreVillages` | Thêm làng rừng nhiệt đới, đầm lầy | Có Repurposed Structures: làng ở rừng nhiệt đới và đầm lầy dày hơn hẳn, chỉ ở vùng đất chưa khám phá. Đổi xong phải mở lại game. |
 
-Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `campfireGuardRadius` (12), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
+Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `campfireGuardRadius` (12), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `grindMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
 
 Ở 26.3, `allMobLoot` tắt sẵn. Chơi mạng: các mục về luật chơi theo cấu hình của máy chủ.
 
