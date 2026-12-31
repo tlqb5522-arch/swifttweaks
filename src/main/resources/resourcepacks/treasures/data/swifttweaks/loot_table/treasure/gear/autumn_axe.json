@@ -1,0 +1,61 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_axe",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:repair_cost": 0,
+                "minecraft:unbreakable": {},
+                "minecraft:custom_name": {
+                  "translate": "swifttweaks.treasure.autumn_axe",
+                  "italic": false,
+                  "color": "gold"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "translate": "swifttweaks.treasure.autumn_axe.0",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "translate": "swifttweaks.treasure.autumn_axe.1",
+                    "italic": false,
+                    "color": "gray"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "swifttweaks_treasure": "autumn_axe"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "swifttweaks:autumn_wind": 1,
+                "minecraft:sharpness": {
+                  "type": "minecraft:uniform",
+                  "min": 3,
+                  "max": 6
+                },
+                "minecraft:efficiency": {
+                  "type": "minecraft:uniform",
+                  "min": 4,
+                  "max": 6
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "swifttweaks:treasure/ice_caves",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.swifttweaks.crystal_pickaxe.title"
+    },
+    "description": {
+      "translate": "advancement.swifttweaks.crystal_pickaxe.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond_pickaxe",
+            "predicates": {
+              "minecraft:custom_data": "{swifttweaks_treasure:\"crystal_pickaxe\"}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "swifttweaks:treasure/dappled_forest",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_axe"
+    },
+    "title": {
+      "translate": "advancement.swifttweaks.autumn_axe.title"
+    },
+    "description": {
+      "translate": "advancement.swifttweaks.autumn_axe.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond_axe",
+            "predicates": {
+              "minecraft:custom_data": "{swifttweaks_treasure:\"autumn_axe\"}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "swifttweaks:treasure/sulfur_caves",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_boots"
+    },
+    "title": {
+      "translate": "advancement.swifttweaks.sulfur_boots.title"
+    },
+    "description": {
+      "translate": "advancement.swifttweaks.sulfur_boots.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather_boots",
+            "predicates": {
+              "minecraft:custom_data": "{swifttweaks_treasure:\"sulfur_boots\"}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

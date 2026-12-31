@@ -694,4 +694,37 @@ public class SwiftTweaksGameTest {
 		helper.assertTrue(UseBlockCallback.EVENT.invoker().interact(player, helper.getLevel(), InteractionHand.MAIN_HAND, hit) == InteractionResult.PASS && player.getMainHandItem().getCount() == 1, "Nothing cursed left");
 		helper.succeed();
 	}
+
+	// Bảng phần thưởng rương quần xã mới chỉ nạp khi có Mine Treasure nên đọc thẳng từ mod: vật phẩm nào sai tên là bắt được.
+	@GameTest
+	public void newTreasureTablesParse(GameTestHelper helper) throws Exception {
+		var ops = helper.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+		boolean ice = net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(net.minecraft.resources.Identifier.withDefaultNamespace("ice_crystal"));
+		for (var place : com.tranquoc.swifttweaks.NewTreasures.Place.values()) {
+			boolean onlyIce = place == com.tranquoc.swifttweaks.NewTreasures.Place.ICE_CAVES;
+			if (onlyIce && !ice) {
+				continue;
+			}
+			for (String tier : new String[] {"common", "rare", "epic", "legendary"}) {
+				String path = "/resourcepacks/" + (onlyIce ? "treasures_ice" : "treasures") + "/data/swifttweaks/loot_table/treasure/" + place.id + "/" + tier + ".json";
+				try (var in = com.tranquoc.swifttweaks.NewTreasures.class.getResourceAsStream(path)) {
+					helper.assertTrue(in != null, "Missing " + path);
+					var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+					// Bùa chung của Mine Treasure và đồ riêng không có mặt khi chạy kiểm thử.
+					json.getAsJsonObject().getAsJsonArray("pools").forEach(pool -> {
+						var entries = new com.google.gson.JsonArray();
+						pool.getAsJsonObject().getAsJsonArray("entries").forEach(entry -> {
+							if (!entry.getAsJsonObject().get("type").getAsString().equals("minecraft:loot_table")) {
+								entries.add(entry);
+							}
+						});
+						pool.getAsJsonObject().add("entries", entries);
+					});
+					var parsed = net.minecraft.world.level.storage.loot.LootTable.DIRECT_CODEC.parse(ops, json);
+					helper.assertTrue(parsed.isSuccess(), path + ": " + parsed.error().map(Object::toString).orElse(""));
+				}
+			}
+		}
+		helper.succeed();
+	}
 }

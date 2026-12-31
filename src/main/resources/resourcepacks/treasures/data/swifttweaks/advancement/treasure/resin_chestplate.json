@@ -1,0 +1,30 @@
+{
+  "parent": "swifttweaks:treasure/pale_garden",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_chestplate"
+    },
+    "title": {
+      "translate": "advancement.swifttweaks.resin_chestplate.title"
+    },
+    "description": {
+      "translate": "advancement.swifttweaks.resin_chestplate.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather_chestplate",
+            "predicates": {
+              "minecraft:custom_data": "{swifttweaks_treasure:\"resin_chestplate\"}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

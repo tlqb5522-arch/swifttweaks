@@ -61,11 +61,13 @@ public final class Treasures {
 				place(level, item);
 			} else if (entity instanceof ArmorStand stand && stand.entityTags().contains("mt.marker")) {
 				watch(stand);
+				NewTreasures.appeared(level, stand);
 			}
 		});
 		ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
 			if (entity instanceof ArmorStand stand) {
 				stands.remove(stand);
+				NewTreasures.gone(stand);
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(Treasures::tick);
@@ -73,6 +75,7 @@ public final class Treasures {
 			reserved.clear();
 			extra.clear();
 			stands.clear();
+			NewTreasures.clear();
 		});
 	}
 
@@ -160,6 +163,7 @@ public final class Treasures {
 	}
 
 	private static void tick(MinecraftServer server) {
+		NewTreasures.tick(server);
 		if (!extra.isEmpty()) {
 			List<ItemEntity> now = List.copyOf(extra);
 			extra.clear();

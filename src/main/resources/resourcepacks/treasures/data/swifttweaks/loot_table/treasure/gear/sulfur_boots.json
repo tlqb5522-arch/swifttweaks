@@ -1,0 +1,99 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:repair_cost": 0,
+                "minecraft:unbreakable": {},
+                "minecraft:custom_name": {
+                  "translate": "swifttweaks.treasure.sulfur_boots",
+                  "italic": false,
+                  "color": "gold"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "translate": "swifttweaks.treasure.sulfur_boots.0",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "translate": "swifttweaks.treasure.sulfur_boots.1",
+                    "italic": false,
+                    "color": "gray"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "swifttweaks_treasure": "sulfur_boots"
+                },
+                "minecraft:dyed_color": 14209866
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:protection": {
+                  "type": "minecraft:uniform",
+                  "min": 2,
+                  "max": 5
+                },
+                "minecraft:projectile_protection": {
+                  "type": "minecraft:uniform",
+                  "min": 1,
+                  "max": 4
+                },
+                "minecraft:blast_protection": {
+                  "type": "minecraft:uniform",
+                  "min": 1,
+                  "max": 4
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "swifttweaks:sulfur_boots_0",
+                  "attribute": "minecraft:armor",
+                  "amount": 3,
+                  "operation": "add_value",
+                  "slot": "feet"
+                },
+                {
+                  "id": "swifttweaks:sulfur_boots_1",
+                  "attribute": "minecraft:armor_toughness",
+                  "amount": 2.5,
+                  "operation": "add_value",
+                  "slot": "feet"
+                },
+                {
+                  "id": "swifttweaks:sulfur_boots_2",
+                  "attribute": "minecraft:bounciness",
+                  "amount": 0.8,
+                  "operation": "add_value",
+                  "slot": "feet"
+                },
+                {
+                  "id": "swifttweaks:sulfur_boots_3",
+                  "attribute": "minecraft:fall_damage_multiplier",
+                  "amount": -0.8,
+                  "operation": "add_multiplied_total",
+                  "slot": "feet"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
