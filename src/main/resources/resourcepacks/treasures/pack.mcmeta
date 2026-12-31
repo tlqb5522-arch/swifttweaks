@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Rương kho báu cho quần xã mới (cần Mine Treasure)",
+    "min_format": 90,
+    "max_format": 9999
+  }
+}

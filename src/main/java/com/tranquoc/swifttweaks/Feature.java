@@ -55,7 +55,10 @@ public enum Feature {
 
 	// 0.5.0
 	GRIND_TO_BOOK(Group.ITEMS, "grindToBook", "grindenchantments"),
-	GRIND_CURSES(Group.ITEMS, "grindCurses");
+	GRIND_CURSES(Group.ITEMS, "grindCurses"),
+
+	// 0.6.0
+	NEW_TREASURES(Group.ITEMS, "newTreasures");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {

@@ -1,0 +1,49 @@
+{
+  "parent": "mt:display/_stats/common/1",
+  "display": {
+    "icon": {
+      "id": "minecraft:ice_crystal"
+    },
+    "title": {
+      "translate": "advancement.swifttweaks.ice_caves.title"
+    },
+    "description": {
+      "translate": "advancement.swifttweaks.ice_caves.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "common": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "swifttweaks:treasure/ice_caves/common"
+      }
+    },
+    "rare": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "swifttweaks:treasure/ice_caves/rare"
+      }
+    },
+    "epic": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "swifttweaks:treasure/ice_caves/epic"
+      }
+    },
+    "legendary": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "swifttweaks:treasure/ice_caves/legendary"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "common",
+      "rare",
+      "epic",
+      "legendary"
+    ]
+  ]
+}

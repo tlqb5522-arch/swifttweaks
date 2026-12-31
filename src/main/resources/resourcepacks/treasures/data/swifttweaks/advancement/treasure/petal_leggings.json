@@ -1,0 +1,30 @@
+{
+  "parent": "swifttweaks:treasure/cherry_grove",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_leggings"
+    },
+    "title": {
+      "translate": "advancement.swifttweaks.petal_leggings.title"
+    },
+    "description": {
+      "translate": "advancement.swifttweaks.petal_leggings.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:leather_leggings",
+            "predicates": {
+              "minecraft:custom_data": "{swifttweaks_treasure:\"petal_leggings\"}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

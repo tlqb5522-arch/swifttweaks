@@ -1,0 +1,93 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_pickaxe",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:repair_cost": 0,
+                "minecraft:unbreakable": {},
+                "minecraft:custom_name": {
+                  "translate": "swifttweaks.treasure.crystal_pickaxe",
+                  "italic": false,
+                  "color": "gold"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "translate": "swifttweaks.treasure.crystal_pickaxe.0",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "translate": "swifttweaks.treasure.crystal_pickaxe.1",
+                    "italic": false,
+                    "color": "gray"
+                  }
+                ],
+                "minecraft:custom_data": {
+                  "swifttweaks_treasure": "crystal_pickaxe"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:efficiency": {
+                  "type": "minecraft:uniform",
+                  "min": 5,
+                  "max": 7
+                },
+                "minecraft:fortune": {
+                  "type": "minecraft:uniform",
+                  "min": 3,
+                  "max": 4
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "swifttweaks:crystal_pickaxe_0",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 4,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "swifttweaks:crystal_pickaxe_1",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.8,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "swifttweaks:crystal_pickaxe_2",
+                  "attribute": "minecraft:block_interaction_range",
+                  "amount": 2,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "swifttweaks:crystal_pickaxe_3",
+                  "attribute": "minecraft:mining_efficiency",
+                  "amount": 10,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
