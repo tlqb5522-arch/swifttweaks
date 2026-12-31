@@ -137,7 +137,10 @@ def pack(name,desc,biomes):
 pack('treasures','Rương kho báu cho quần xã mới (cần Mine Treasure)',{'sulfur_caves':(B['sulfur_caves'],'sulfur','sulfur_boots','leather_boots'),'dappled_forest':(B['dappled_forest'],'poplar_sapling','autumn_axe','diamond_axe'),
   'pale_garden':(B['pale_garden'],'open_eyeblossom','resin_chestplate','leather_chestplate'),'cherry_grove':(B['cherry_grove'],'pink_petals','petal_leggings','leather_leggings')})
 for k,v in GEAR.items(): write('treasures','loot_table/treasure/gear/'+k,v)
-for k,v in ENCH.items(): write('treasures','enchantment/'+k,v)
+# Phù phép nằm trong dữ liệu chính của mod, luôn nạp: tắt tính năng hay gỡ Mine Treasure thì đồ đã có vẫn đọc được.
+for k,v in ENCH.items():
+    p='src/main/resources/data/'+NS+'/enchantment/'+k+'.json'; os.makedirs(os.path.dirname(p),exist_ok=True)
+    open(p,'w',encoding='utf8').write(json.dumps(v,indent=2,ensure_ascii=False)+'\n')
 # Hang băng chỉ có từ 26.4.
 pack('treasures_ice','Rương kho báu Hang động băng (cần Mine Treasure, 26.4)',{'ice_caves':(ICE,'ice_crystal','crystal_pickaxe','diamond_pickaxe')})
 write('treasures_ice','loot_table/treasure/gear/crystal_pickaxe',gear('crystal_pickaxe','diamond_pickaxe',2,{"minecraft:efficiency":u(5,7),"minecraft:fortune":u(3,4)},[('attack_damage',4,'add_value','mainhand'),('attack_speed',-2.8,'add_value','mainhand'),('block_interaction_range',2,'add_value','mainhand'),('mining_efficiency',10,'add_value','mainhand')]))
