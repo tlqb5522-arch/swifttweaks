@@ -73,7 +73,11 @@ public class SwiftTweaksGameTest {
 		BlockPos wheat = new BlockPos(2, 2, 2);
 		helper.setBlock(wheat.below(), Blocks.FARMLAND);
 		helper.setBlock(wheat, Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7));
+		int percent = TweaksConfig.harvestXpPercent;
+		TweaksConfig.harvestXpPercent = 100;
 		helper.assertTrue(Harvest.harvest(helper.getLevel(), player, helper.absolutePos(wheat)), "Ripe wheat is harvested");
+		TweaksConfig.harvestXpPercent = percent;
+		helper.assertEntityPresent(EntityTypes.EXPERIENCE_ORB);
 		helper.assertBlockProperty(wheat, CropBlock.AGE, 0);
 		helper.assertTrue(drops(helper, Items.WHEAT) == 1, "One wheat, got " + drops(helper, Items.WHEAT));
 		helper.assertTrue(!Harvest.harvest(helper.getLevel(), player, helper.absolutePos(wheat)), "Young wheat is left alone");
