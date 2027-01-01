@@ -47,21 +47,23 @@ import org.jspecify.annotations.Nullable;
 // rồi tự đặt Thùng gỗ có bảng phần thưởng ở resourcepacks/treasures (tools/treasures.py). Bậc, tỉ lệ, đếm số rương vẫn của gói kia.
 public final class NewTreasures {
 	public enum Place {
-		SULFUR_CAVES("sulfur_caves", 0xD8E04A, 0x9E3B2A, "block.sulfur_spike.land", ParticleTypes.SULFUR_CUBE_GOO),
-		DAPPLED_FOREST("dappled_forest", 0xE68E30, 0xC0392B, "block.azalea_leaves.break", ParticleTypes.ORANGE_POPLAR_LEAVES),
-		PALE_GARDEN("pale_garden", 0xD5DAD5, 0xF07A2E, "block.resin.break", ParticleTypes.PALE_OAK_LEAVES),
-		CHERRY_GROVE("cherry_grove", 0xF5A6C8, 0xFFFFFF, "block.cherry_leaves.break", ParticleTypes.CHERRY_LEAVES),
-		ICE_CAVES("ice_caves", 0x6FC6FF, 0xFFFFFF, "block.amethyst_block.chime", ParticleTypes.SNOWFLAKE);
+		SULFUR_CAVES("sulfur_caves", "sulfur_boots", 0xD8E04A, 0x9E3B2A, "block.sulfur_spike.land", ParticleTypes.SULFUR_CUBE_GOO),
+		DAPPLED_FOREST("dappled_forest", "autumn_axe", 0xE68E30, 0xC0392B, "block.azalea_leaves.break", ParticleTypes.ORANGE_POPLAR_LEAVES),
+		PALE_GARDEN("pale_garden", "resin_chestplate", 0xD5DAD5, 0xF07A2E, "block.resin.break", ParticleTypes.PALE_OAK_LEAVES),
+		CHERRY_GROVE("cherry_grove", "petal_leggings", 0xF5A6C8, 0xFFFFFF, "block.cherry_leaves.break", ParticleTypes.CHERRY_LEAVES),
+		ICE_CAVES("ice_caves", "crystal_pickaxe", 0x6FC6FF, 0xFFFFFF, "block.amethyst_block.chime", ParticleTypes.SNOWFLAKE);
 
 		public final String id;
+		public final String gear;
 		public final ResourceKey<Biome> biome;
 		final int color;
 		final int second;
 		final Identifier sound;
 		final ParticleOptions petals;
 
-		Place(String id, int color, int second, String sound, ParticleOptions petals) {
+		Place(String id, String gear, int color, int second, String sound, ParticleOptions petals) {
 			this.id = id;
+			this.gear = gear;
 			this.biome = ResourceKey.create(Registries.BIOME, Identifier.withDefaultNamespace(id));
 			this.color = color;
 			this.second = second;
@@ -70,9 +72,9 @@ public final class NewTreasures {
 		}
 	}
 
-	private static final List<String> TIERS = List.of("common", "rare", "epic", "legendary");
+	static final List<String> TIERS = List.of("common", "rare", "epic", "legendary");
 	private static final ChatFormatting[] TIER_COLORS = {ChatFormatting.WHITE, ChatFormatting.BLUE, ChatFormatting.DARK_RED, ChatFormatting.GOLD};
-	private static final int[] TITLE_COLORS = {0x404040, 0x1F4FA8, 0x8A1C1C, 0x9A5B00};
+	static final int[] TITLE_COLORS = {0x404040, 0x1F4FA8, 0x8A1C1C, 0x9A5B00};
 	// Dấu không phải tên quần xã trên vỏ rương.
 	private static final Set<String> OTHER_TAGS = Set.of("mt.marker", "mt.entity", "mt.common", "mt.rare", "mt.epic", "mt.legendary");
 	private static final String OURS = "swifttweaks.treasure.";
@@ -84,6 +86,9 @@ public final class NewTreasures {
 
 	// Phần thưởng là gói dữ liệu đi kèm, chỉ nhận lúc khởi động. Hang băng có từ 26.4.
 	static void register() {
+		if (FabricLoader.getInstance().isModLoaded("mr_mine_treasure")) {
+			TreasureBook.listen();
+		}
 		if (Feature.NEW_TREASURES.on() && FabricLoader.getInstance().isModLoaded("mr_mine_treasure")) {
 			pack("treasures");
 			if (BuiltInRegistries.ITEM.containsKey(Identifier.withDefaultNamespace("ice_crystal"))) {
