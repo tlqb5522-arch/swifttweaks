@@ -35,6 +35,8 @@ public class SwiftTweaks implements ModInitializer {
 		NewTreasures.register();
 		Villages.register();
 		Torchflower.light();
+		CraftingTables.register();
+		FoodSync.register();
 		for (Feature feature : Feature.values()) {
 			if (feature.replacedBy() != null) {
 				LOGGER.info("{} is handled by {}, so it stays off here", feature.key, feature.replacedBy());

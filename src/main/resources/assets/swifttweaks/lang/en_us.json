@@ -228,5 +228,16 @@
 	"enchantment.minecraft.thorns.desc": "Hurts whoever hits you",
 	"enchantment.minecraft.unbreaking.desc": "Lasts longer",
 	"enchantment.minecraft.vanishing_curse.desc": "Lost when you die",
-	"enchantment.minecraft.wind_burst.desc": "A hit throws you back into the air"
+	"enchantment.minecraft.wind_burst.desc": "A hit throws you back into the air",
+	"swifttweaks.feature.craftingStays": "Crafting tables keep items",
+	"swifttweaks.feature.craftingStays.hint": "Items stay on the Crafting Table when you close it and are shown on top. They drop when the table breaks.",
+	"swifttweaks.feature.foodHints": "Food values",
+	"swifttweaks.feature.foodHints.hint": "Food tooltips show what they restore. A gold outline on the hunger bar is your saturation; holding food flashes what it would restore.",
+	"swifttweaks.feature.wideAdvancements": "Wide advancements",
+	"swifttweaks.feature.wideAdvancements.hint": "The advancements window grows with the screen and fits more tabs. Hovering an advancement with many parts lists what is missing.",
+	"swifttweaks.feature.moreParticles": "More particles",
+	"swifttweaks.feature.moreParticles.hint": "Rain ripples on water, precious ores and gold or diamond armor sparkle, slimes splash, and hits knock out bones and feathers.",
+	"swifttweaks.saturation": "saturation",
+	"swifttweaks.advancement.missing": "%s of %s missing",
+	"swifttweaks.advancement.more": "and %s more"
 }

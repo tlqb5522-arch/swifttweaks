@@ -228,5 +228,16 @@
 	"enchantment.minecraft.thorns.desc": "Phản sát thương khi bị đánh",
 	"enchantment.minecraft.unbreaking.desc": "Lâu hỏng hơn",
 	"enchantment.minecraft.vanishing_curse.desc": "Chết là mất món này",
-	"enchantment.minecraft.wind_burst.desc": "Đập trúng thì bật lên cao"
+	"enchantment.minecraft.wind_burst.desc": "Đập trúng thì bật lên cao",
+	"swifttweaks.feature.craftingStays": "Bàn chế tạo giữ đồ",
+	"swifttweaks.feature.craftingStays.hint": "Đóng Bàn chế tạo thì đồ đang bày ở lại trên bàn và hiện ra cho thấy, mở lại là làm tiếp. Phá bàn thì đồ rơi ra.",
+	"swifttweaks.feature.foodHints": "Chỉ số đồ ăn",
+	"swifttweaks.feature.foodHints.hint": "Chú thích đồ ăn ghi hồi bao nhiêu. Thanh đói có viền vàng là độ no bụng; cầm đồ ăn thì phần sẽ được thêm nhấp nháy trên thanh đói và thanh máu.",
+	"swifttweaks.feature.wideAdvancements": "Màn hình tiến trình rộng",
+	"swifttweaks.feature.wideAdvancements.hint": "Màn hình tiến trình nở theo màn hình, chứa được nhiều thẻ hơn. Trỏ vào tiến trình cần làm nhiều việc thì hiện danh sách việc còn thiếu.",
+	"swifttweaks.feature.moreParticles": "Thêm hạt cho cảnh vật",
+	"swifttweaks.feature.moreParticles.hint": "Mưa làm gợn nước, quặng quý và giáp vàng, kim cương lấp lánh, Slime văng nhớt, đánh trúng thì văng xương, lông.",
+	"swifttweaks.saturation": "no bụng",
+	"swifttweaks.advancement.missing": "Còn thiếu %s / %s",
+	"swifttweaks.advancement.more": "và %s việc nữa"
 }
