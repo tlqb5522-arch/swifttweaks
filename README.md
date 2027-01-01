@@ -51,6 +51,10 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `orbMerging` | Gộp kinh nghiệm | Các quả cầu kinh nghiệm gần nhau gộp làm một, chạm vào là nhận hết, đỡ giật khi giết cả đàn quái. |
 | `fastJoin` | Vào thế giới nhanh | Chỉ chờ vùng sát người chơi nạp xong là cho vào, phần còn lại nạp tiếp lúc đã ở trong. |
 | `glowingTorchflower` | Hoa đuốc tỏa sáng | Hoa đuốc và Chậu hoa đuốc phát sáng, Cây hoa đuốc sáng dần khi lớn. Bật tắt thì phải mở lại game. |
+| `craftingStays` | Bàn chế tạo giữ đồ | Đóng Bàn chế tạo thì đồ đang bày ở lại trên bàn và hiện ra cho thấy, mở lại là làm tiếp. Phá bàn thì đồ rơi ra. |
+| `foodHints` | Chỉ số đồ ăn | Chú thích đồ ăn ghi hồi bao nhiêu. Thanh đói có viền vàng là độ no bụng; cầm đồ ăn thì phần sẽ được thêm nhấp nháy trên thanh đói và thanh máu. |
+| `wideAdvancements` | Màn hình tiến trình rộng | Màn hình tiến trình nở theo màn hình, chứa được nhiều thẻ hơn. Trỏ vào tiến trình cần làm nhiều việc thì hiện danh sách việc còn thiếu. |
+| `moreParticles` | Thêm hạt cho cảnh vật | Mưa làm gợn nước, quặng quý và giáp vàng, kim cương lấp lánh, Slime văng nhớt, đánh trúng thì văng xương, lông. |
 
 Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `campfireGuardRadius` (12), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `grindMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
 

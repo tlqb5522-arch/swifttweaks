@@ -66,7 +66,13 @@ public enum Feature {
 	INVENTORY_MOUSE(Group.ITEMS, "inventoryMouse", "mousetweaks"),
 	ORB_MERGING(Group.PERFORMANCE, "orbMerging", "clumps"),
 	FAST_JOIN(Group.PERFORMANCE, "fastJoin", "ksyxis"),
-	GLOWING_TORCHFLOWER(Group.NATURE, "glowingTorchflower", "glowing-torchflower");
+	GLOWING_TORCHFLOWER(Group.NATURE, "glowingTorchflower", "glowing-torchflower"),
+
+	// 0.8.0: thay bốn mod nữa
+	CRAFTING_STAYS(Group.ITEMS, "craftingStays", "visualworkbench"),
+	FOOD_HINTS(Group.SCREEN, "foodHints", "appleskin"),
+	WIDE_ADVANCEMENTS(Group.SCREEN, "wideAdvancements", "betteradvancements"),
+	MORE_PARTICLES(Group.SCREEN, "moreParticles", "visuality");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {

@@ -1,6 +1,8 @@
 package com.tranquoc.swifttweaks.test;
 
 import com.tranquoc.swifttweaks.Campfires;
+import com.tranquoc.swifttweaks.CraftingTableEntity;
+import com.tranquoc.swifttweaks.CraftingTables;
 import com.tranquoc.swifttweaks.Experience;
 import com.tranquoc.swifttweaks.Feature;
 import com.tranquoc.swifttweaks.HandRefill;
@@ -18,12 +20,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -40,6 +45,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +63,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.TorchflowerCropBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
@@ -775,6 +782,69 @@ public class SwiftTweaksGameTest {
 	@GameTest
 	public void fastJoinWaitsForLess(GameTestHelper helper) {
 		helper.assertValueEqual(Performance.spawnRadius(3), 1, Component.literal("chunks to wait for"));
+		helper.succeed();
+	}
+
+	@GameTest
+	public void craftingTableKeepsItems(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(3, 2, 3);
+		BlockPos at = helper.absolutePos(pos);
+		ServerLevel level = helper.getLevel();
+		helper.setBlock(pos, Blocks.CRAFTING_TABLE);
+		ServerPlayer first = helper.makeMockServerPlayerInLevel();
+		first.setPos(Vec3.atCenterOf(at.above()));
+		first.openMenu(level.getBlockState(at).getMenuProvider(level, at));
+		CraftingMenu menu = (CraftingMenu) first.containerMenu;
+		menu.getSlot(1).set(new ItemStack(Items.OAK_PLANKS, 5));
+		menu.getSlot(4).set(new ItemStack(Items.OAK_PLANKS, 5));
+		helper.assertTrue(menu.getSlot(0).getItem().is(Items.STICK), "the recipe still works");
+		CraftingTableEntity table = (CraftingTableEntity) level.getBlockEntity(at);
+		helper.assertTrue(table.result().is(Items.STICK), "the result shows on the table");
+
+		// Người thứ hai mở cùng lúc thì thấy bàn trống, không nhân đôi đồ.
+		ServerPlayer second = helper.makeMockServerPlayerInLevel();
+		second.setPos(Vec3.atCenterOf(at.above()));
+		second.openMenu(level.getBlockState(at).getMenuProvider(level, at));
+		helper.assertTrue(second.containerMenu.getSlot(1).getItem().isEmpty(), "one user at a time");
+		second.containerMenu.getSlot(1).set(new ItemStack(Items.DIRT, 3));
+		second.closeContainer();
+		helper.assertValueEqual(second.getInventory().countItem(Items.DIRT), 3, Component.literal("the second user gets items back"));
+
+		first.containerMenu.clicked(0, 0, ContainerInput.PICKUP, first);
+		first.closeContainer();
+		helper.assertValueEqual(first.getInventory().countItem(Items.OAK_PLANKS), 0, Component.literal("planks given back"));
+		helper.assertValueEqual(table.items().get(0).getCount() + table.items().get(3).getCount(), 8, Component.literal("planks on the table"));
+
+		// Lưu rồi nạp lại.
+		CompoundTag saved = table.saveWithFullMetadata(level.registryAccess());
+		CraftingTableEntity loaded = (CraftingTableEntity) BlockEntity.loadStatic(at, level.getBlockState(at), saved, level.registryAccess());
+		helper.assertValueEqual(loaded.items().get(0).getCount(), 4, Component.literal("planks after loading"));
+
+		// Mở lại rồi phá bàn ngay lúc đang mở: rơi đúng chừng đó.
+		first.openMenu(level.getBlockState(at).getMenuProvider(level, at));
+		helper.assertValueEqual(first.containerMenu.getSlot(1).getItem().getCount(), 4, Component.literal("planks when opened again"));
+		level.destroyBlock(at, false);
+		helper.assertTrue(first.containerMenu.getSlot(1).getItem().isEmpty(), "the open grid is emptied");
+		first.closeContainer();
+		helper.assertValueEqual(first.getInventory().countItem(Items.OAK_PLANKS), 0, Component.literal("no copies"));
+		helper.assertValueEqual(drops(helper, Items.OAK_PLANKS), 8, Component.literal("planks dropped"));
+		first.discard();
+		second.discard();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void adoptsVisualWorkbenchTables(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		BlockPos pos = new BlockPos(3, 2, 3);
+		BlockPos at = helper.absolutePos(pos);
+		level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack().withLevel(level),
+				"setblock " + at.getX() + " " + at.getY() + " " + at.getZ() + " visualworkbench:minecraft/crafting_table{Items:[{Slot:4b,count:7,id:\"minecraft:stick\"}]}");
+		helper.assertBlockPresent(Blocks.CRAFTING_TABLE, pos);
+		helper.assertValueEqual(((CraftingTableEntity) level.getBlockEntity(at)).items().get(4).getCount(), 7, Component.literal("sticks kept"));
+		helper.assertTrue(BuiltInRegistries.BLOCK.getValue(Identifier.parse("visualworkbench:minecraft/smithing_table")) == Blocks.SMITHING_TABLE, "smithing tables too");
+		helper.assertTrue(BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(Identifier.parse("visualworkbench:crafting_table")) == CraftingTables.TYPE, "and the stored items");
+		helper.setBlock(pos, Blocks.AIR);
 		helper.succeed();
 	}
 }
