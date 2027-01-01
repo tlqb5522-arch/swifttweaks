@@ -6,7 +6,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 
 | Khóa | Mục | Việc làm |
 |---|---|---|
-| `rightClickHarvest` | Thu hoạch chuột phải | Bấm chuột phải vào cây chín để hái rồi trồng lại ngay. |
+| `rightClickHarvest` | Thu hoạch chuột phải | Bấm chuột phải vào cây chín để hái rồi trồng lại ngay, thỉnh thoảng được 1 điểm kinh nghiệm (`harvestXpPercent` 50). |
 | `campfireHeals` | Lửa trại hồi máu | Người chơi, thú và bạn đồng hành đứng gần Lửa trại đang cháy được hồi máu dần. |
 | `campfireRepelsMonsters` | Lửa trại xua quái | Quái không tự sinh ra trong 48 khối quanh Lửa trại đang cháy. Trong 12 khối là vùng an toàn: quái vào thì cháy và bỏ chạy, quái ở ngoài không nhắm vào bạn trừ khi bạn đánh nó. |
 | `anvilRepair` | Vá Cái đe | Cầm Thỏi sắt bấm vào Cái đe nứt để vá một nấc. |

@@ -25,6 +25,8 @@ public final class TweaksConfig {
 
 	// Mỗi lần dùng đe tốn nhiều nhất chừng này cấp.
 	public static int anvilMaxLevels = 3;
+	// Thu hoạch chuột phải: chừng này phần trăm số cây cho 1 điểm kinh nghiệm (0 = không cho).
+	public static int harvestXpPercent = 50;
 	// Tách phù phép, xóa lời nguyền ở Đá mài: một cấp mỗi phù phép, nhiều nhất chừng này cấp (0 = miễn phí).
 	public static int grindMaxLevels = 3;
 
@@ -86,6 +88,7 @@ public final class TweaksConfig {
 					itemMergeRadius = json.has("itemMergeRadius") ? Math.clamp(json.get("itemMergeRadius").getAsDouble(), 0.5, 4.0) : itemMergeRadius;
 					hudRate = Math.max(10, number(json, "hudRate", hudRate, 120));
 					anvilMaxLevels = Math.max(1, number(json, "anvilMaxLevels", anvilMaxLevels, 39));
+					harvestXpPercent = number(json, "harvestXpPercent", harvestXpPercent, 100);
 					grindMaxLevels = number(json, "grindMaxLevels", grindMaxLevels, 39);
 				}
 			} catch (IOException | RuntimeException e) {
@@ -114,6 +117,7 @@ public final class TweaksConfig {
 		json.addProperty("itemMergeRadius", itemMergeRadius);
 		json.addProperty("hudRate", hudRate);
 		json.addProperty("anvilMaxLevels", anvilMaxLevels);
+		json.addProperty("harvestXpPercent", harvestXpPercent);
 		json.addProperty("grindMaxLevels", grindMaxLevels);
 		try (Writer writer = Files.newBufferedWriter(file())) {
 			GSON.toJson(json, writer);

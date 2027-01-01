@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 // Chuột phải vào cây chín: thu hoạch rồi trồng lại ngay, tốn một hạt trong số đồ rơi.
@@ -62,11 +64,15 @@ public final class Harvest {
 			}
 		}
 		server.setBlock(pos, state.setValue(age, 0), Block.UPDATE_ALL);
-		server.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
+		// Từ 26.x mã PARTICLES_DESTROY_BLOCK chỉ có hạt, không có tiếng.
+		server.levelEvent(null, LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, pos, Block.getId(state));
 		for (ItemStack drop : drops) {
 			if (!drop.isEmpty()) {
 				Block.popResource(server, pos, drop);
 			}
+		}
+		if (server.getRandom().nextInt(100) < TweaksConfig.harvestXpPercent) {
+			ExperienceOrb.award(server, Vec3.atCenterOf(pos), 1);
 		}
 		return true;
 	}
