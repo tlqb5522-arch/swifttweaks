@@ -14,8 +14,11 @@ public final class SwiftTweaksClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		HudSaver.register();
 		GrindCost.register();
+		Zoom.register();
+		InventoryMouse.register();
 		McHud.afterHotbar(Identifier.fromNamespaceAndPath(SwiftTweaks.MOD_ID, "armor"), ArmorHud::draw);
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+			EnchantmentNotes.add(stack, lines);
 			// F3 + H: game tự ghi dòng độ bền rồi.
 			if (Feature.DURABILITY_TOOLTIP.on() && !flag.isAdvanced() && Durability.shows(stack)) {
 				lines.add(Component.translatable("swifttweaks.durability", Durability.left(stack), stack.getMaxDamage()).withStyle(ChatFormatting.GRAY));

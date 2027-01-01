@@ -58,7 +58,15 @@ public enum Feature {
 	GRIND_CURSES(Group.ITEMS, "grindCurses"),
 
 	// 0.6.0
-	NEW_TREASURES(Group.ITEMS, "newTreasures");
+	NEW_TREASURES(Group.ITEMS, "newTreasures"),
+
+	// 0.7.0: thay sáu mod nhỏ nữa
+	ENCHANTMENT_DESCRIPTIONS(Group.SCREEN, "enchantmentDescriptions", "enchdesc"),
+	ZOOM(Group.SCREEN, "zoom", "zoomify", "ok_zoomer", "logical_zoom"),
+	INVENTORY_MOUSE(Group.ITEMS, "inventoryMouse", "mousetweaks"),
+	ORB_MERGING(Group.PERFORMANCE, "orbMerging", "clumps"),
+	FAST_JOIN(Group.PERFORMANCE, "fastJoin", "ksyxis"),
+	GLOWING_TORCHFLOWER(Group.NATURE, "glowingTorchflower", "glowing-torchflower");
 
 	// Mỗi nhóm một thẻ trong màn hình cấu hình.
 	public enum Group {

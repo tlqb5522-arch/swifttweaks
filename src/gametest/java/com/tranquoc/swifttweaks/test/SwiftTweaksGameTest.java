@@ -31,6 +31,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -48,12 +49,14 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.TorchflowerCropBlock;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.AABB;
@@ -737,6 +740,41 @@ public class SwiftTweaksGameTest {
 				}
 			}
 		}
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 80)
+	public void experienceOrbsMerge(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Vec3 at = Vec3.atCenterOf(helper.absolutePos(new BlockPos(3, 2, 3)));
+		for (int value : new int[] {1, 3, 7, 17, 37}) {
+			level.addFreshEntity(new ExperienceOrb(level, at.x + value * 0.01, at.y, at.z, value));
+		}
+		ExperienceOrb.award(level, at, 100);
+		helper.runAfterDelay(50, () -> {
+			List<ExperienceOrb> orbs = level.getEntitiesOfClass(ExperienceOrb.class, new AABB(helper.absolutePos(new BlockPos(3, 2, 3))).inflate(4.0));
+			helper.assertValueEqual(orbs.size(), 1, Component.literal("one orb left"));
+			helper.assertValueEqual(orbs.getFirst().getValue(), 165, Component.literal("no experience lost"));
+			orbs.getFirst().discard();
+			helper.succeed();
+		});
+	}
+
+	@GameTest
+	public void torchflowersGlow(GameTestHelper helper) {
+		helper.assertValueEqual(Blocks.TORCHFLOWER.defaultBlockState().getLightEmission(), 12, Component.literal("torchflower light"));
+		helper.assertValueEqual(Blocks.POTTED_TORCHFLOWER.defaultBlockState().getLightEmission(), 14, Component.literal("potted light"));
+		helper.assertValueEqual(Blocks.TORCHFLOWER_CROP.defaultBlockState().getLightEmission(), 3, Component.literal("seedling light"));
+		helper.assertValueEqual(Blocks.TORCHFLOWER_CROP.defaultBlockState().setValue(TorchflowerCropBlock.AGE, 1).getLightEmission(), 7, Component.literal("crop light"));
+		BlockPos pos = new BlockPos(3, 2, 3);
+		helper.setBlock(pos.below(), Blocks.GRASS_BLOCK);
+		helper.setBlock(pos, Blocks.TORCHFLOWER);
+		helper.succeedWhen(() -> helper.assertTrue(helper.getLevel().getBrightness(LightLayer.BLOCK, helper.absolutePos(pos.above())) >= 11, "the light spreads"));
+	}
+
+	@GameTest
+	public void fastJoinWaitsForLess(GameTestHelper helper) {
+		helper.assertValueEqual(Performance.spawnRadius(3), 1, Component.literal("chunks to wait for"));
 		helper.succeed();
 	}
 }

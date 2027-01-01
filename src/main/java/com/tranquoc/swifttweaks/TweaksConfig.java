@@ -41,6 +41,8 @@ public final class TweaksConfig {
 
 	// Lúc đang chơi, giao diện dựng lại chừng này lần mỗi giây.
 	public static int hudRate = 30;
+	// Giữ phím phóng to thì gần lại chừng này lần (lăn chuột để chỉnh thêm).
+	public static int zoomLevel = 4;
 
 	private TweaksConfig() {}
 
@@ -87,6 +89,7 @@ public final class TweaksConfig {
 					lazyMobRange = number(json, "lazyMobRange", lazyMobRange, 128);
 					itemMergeRadius = json.has("itemMergeRadius") ? Math.clamp(json.get("itemMergeRadius").getAsDouble(), 0.5, 4.0) : itemMergeRadius;
 					hudRate = Math.max(10, number(json, "hudRate", hudRate, 120));
+					zoomLevel = Math.max(2, number(json, "zoomLevel", zoomLevel, 20));
 					anvilMaxLevels = Math.max(1, number(json, "anvilMaxLevels", anvilMaxLevels, 39));
 					harvestXpPercent = number(json, "harvestXpPercent", harvestXpPercent, 100);
 					grindMaxLevels = number(json, "grindMaxLevels", grindMaxLevels, 39);
@@ -116,6 +119,7 @@ public final class TweaksConfig {
 		json.addProperty("lazyMobRange", lazyMobRange);
 		json.addProperty("itemMergeRadius", itemMergeRadius);
 		json.addProperty("hudRate", hudRate);
+		json.addProperty("zoomLevel", zoomLevel);
 		json.addProperty("anvilMaxLevels", anvilMaxLevels);
 		json.addProperty("harvestXpPercent", harvestXpPercent);
 		json.addProperty("grindMaxLevels", grindMaxLevels);

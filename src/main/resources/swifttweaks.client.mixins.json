@@ -3,11 +3,14 @@
 	"package": "com.tranquoc.swifttweaks.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractContainerScreenAccessor",
+		"CameraMixin",
 		"GameRendererMixin",
 		"GuiDrawAccessor",
 		"GuiGraphicsExtractorMixin",
 		"GuiRendererMixin",
 		"MinecraftMixin",
+		"MouseHandlerMixin",
 		"SubtitleOverlayMixin"
 	],
 	"injectors": {
