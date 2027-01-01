@@ -64,6 +64,9 @@ public final class Harvest {
 			}
 		}
 		server.setBlock(pos, state.setValue(age, 0), Block.UPDATE_ALL);
+		if (!player.hasInfiniteMaterials()) {
+			TrimlightLink.harvested(server, player, pos, state, player.getMainHandItem());
+		}
 		// Từ 26.x mã PARTICLES_DESTROY_BLOCK chỉ có hạt, không có tiếng.
 		server.levelEvent(null, LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, pos, Block.getId(state));
 		for (ItemStack drop : drops) {

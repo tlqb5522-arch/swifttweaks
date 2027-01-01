@@ -199,19 +199,27 @@ public class SwiftTweaksGameTest {
 		helper.succeed();
 	}
 
-	@GameTest
+	@GameTest(maxTicks = 100)
 	public void mobsDropEverything(GameTestHelper helper) {
 		boolean before = TweaksConfig.isEnabled(Feature.ALL_MOB_LOOT);
 		TweaksConfig.set(Feature.ALL_MOB_LOOT, true);
 		var player = helper.makeMockServerPlayerInLevel();
-		var witherSkeleton = helper.spawnWithNoFreeWill(EntityTypes.WITHER_SKELETON, new BlockPos(3, 2, 3));
-		witherSkeleton.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 1000.0F);
-		TweaksConfig.set(Feature.ALL_MOB_LOOT, before);
-		for (Item item : List.of(Items.COAL, Items.BONE, Items.WITHER_SKELETON_SKULL)) {
-			helper.assertTrue(drops(helper, item) >= 1, "Drops " + item);
+		// Cả đàn chết trong một nhịp: đồ thêm được chia ra vài nhịp, nhưng không con nào bị thiếu.
+		int herd = 30;
+		for (int i = 0; i < herd; i++) {
+			var witherSkeleton = helper.spawnWithNoFreeWill(EntityTypes.WITHER_SKELETON, new BlockPos(3, 2, 3));
+			witherSkeleton.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 1000.0F);
 		}
-		helper.assertTrue(drops(helper, Items.WITHER_SKELETON_SKULL) == 1, "Only one skull");
-		helper.succeed();
+		TweaksConfig.set(Feature.ALL_MOB_LOOT, before);
+		helper.runAfterDelay(80, () -> {
+			for (Item item : List.of(Items.COAL, Items.BONE)) {
+				helper.assertTrue(drops(helper, item) >= herd, "Each drops " + item + ", got " + drops(helper, item));
+			}
+			// Đầu lâu 2,5% mỗi lần bốc: 99,95% mỗi con rơi đúng một cái.
+			int skulls = drops(helper, Items.WITHER_SKELETON_SKULL);
+			helper.assertTrue(skulls >= herd - 1 && skulls <= herd, "One skull each, got " + skulls);
+			helper.succeed();
+		});
 	}
 
 	@GameTest(maxTicks = 60)
