@@ -45,6 +45,12 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `villageBooks` | Sách theo vùng | Thủ thư mỗi vùng bán sách phù phép riêng; Thủ thư bậc thầy luôn có đặc sản của vùng ở cấp cao nhất. Thỉnh thoảng có sách vùng khác, giá gấp đôi. Đổi xong phải mở lại game; dân làng đã giao dịch thì giữ nguyên. |
 | `gardenBuyers` | Nông dân mua cây của Garden | Có Garden Delight: Nông dân mỗi vùng mua ba loại nông sản hợp với vùng đó. Đổi xong phải mở lại game. |
 | `moreVillages` | Thêm làng rừng nhiệt đới, đầm lầy | Có Repurposed Structures: làng ở rừng nhiệt đới và đầm lầy dày hơn hẳn, chỉ ở vùng đất chưa khám phá. Đổi xong phải mở lại game. |
+| `enchantmentDescriptions` | Mô tả phù phép | Dưới tên mỗi phù phép có một dòng nói nó làm gì. |
+| `zoom` | Phóng to | Giữ phím C để nhìn gần lại, lăn chuột trong lúc giữ để chỉnh thêm. Đổi phím trong phần Điều khiển. |
+| `inventoryMouse` | Kéo chuột trong túi | Giữ chuột phải kéo qua các ô để thả từng món. Giữ Shift + chuột trái kéo qua để chuyển nhanh. Nhấc một chồng rồi kéo qua ô cùng loại để gom. Lăn chuột trên một ô để đưa từng món qua lại. |
+| `orbMerging` | Gộp kinh nghiệm | Các quả cầu kinh nghiệm gần nhau gộp làm một, chạm vào là nhận hết, đỡ giật khi giết cả đàn quái. |
+| `fastJoin` | Vào thế giới nhanh | Chỉ chờ vùng sát người chơi nạp xong là cho vào, phần còn lại nạp tiếp lúc đã ở trong. |
+| `glowingTorchflower` | Hoa đuốc tỏa sáng | Hoa đuốc và Chậu hoa đuốc phát sáng, Cây hoa đuốc sáng dần khi lớn. Bật tắt thì phải mở lại game. |
 
 Thêm trong file cấu hình: `campfireHealRadius` (12), `campfireRepelRadius` (48), `campfireGuardRadius` (12), `portalSpreadRadius` (12), `anvilMaxLevels` (3), `grindMaxLevels` (3), `pathSpeedPercent` (20), `selfPlantingSeconds` (30), `lazyMobRange` (48), `itemMergeRadius` (1.5).
 

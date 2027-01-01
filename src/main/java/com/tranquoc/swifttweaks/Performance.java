@@ -21,6 +21,11 @@ public final class Performance {
 		return Feature.LOAD_GUARD.on() && server.getAverageTickTimeNanos() > STRAINED_NANOS;
 	}
 
+	// Vào thế giới chỉ chờ 3 × 3 chunk quanh người chơi.
+	public static int spawnRadius(int radius) {
+		return Feature.FAST_JOIN.on() ? Math.min(radius, 1) : radius;
+	}
+
 	// Máy đuối thì ba phần tư số lượt sinh quái tự nhiên được bỏ qua, tới khi hồi lại.
 	public static boolean skipSpawning(ServerLevel level) {
 		return strained(level.getServer()) && level.getRandom().nextInt(4) != 0;
