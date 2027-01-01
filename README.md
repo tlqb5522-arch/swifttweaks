@@ -39,7 +39,7 @@ Còn cài mod làm việc tương tự thì mục đó tự nghỉ.
 | `arrowCleanup` | Dọn mũi tên | Mũi tên không nhặt được biến mất sau 10 giây thay vì 60. |
 | `loadGuard` | Tự giảm tải | Lúc máy đuối thì quái sinh ít lại và quái ở xa nghỉ sớm hơn, tới khi máy hồi. |
 | `treasureFix` | Vá rương Mine Treasure | Có Mine Treasure: hai kho báu rơi cùng một ô thì mỗi cái một chỗ, không còn rương bậc cao sai hình, không mở được, không biến mất. Bạn đồng hành đào cũng ra kho báu. |
-| `newTreasures` | Rương kho báu quần xã mới | Có Mine Treasure: Hang động lưu huỳnh, Rừng lốm đốm, Khu vườn nhợt nhạt, Rừng núi anh đào, Hang động băng (26.4) có rương riêng, đủ bốn bậc, mỗi nơi một món đồ riêng. Phần thưởng sinh bằng `tools/treasures.py`. Đổi xong phải mở lại game. |
+| `newTreasures` | Rương kho báu quần xã mới | Có Mine Treasure: Hang động lưu huỳnh, Rừng lốm đốm, Khu vườn nhợt nhạt, Rừng núi anh đào, Hang động băng (26.4) có rương riêng, đủ bốn bậc, mỗi nơi một món đồ riêng; mở sổ "Mine Treasure" là có thêm trang ghi từng rương có gì. Phần thưởng sinh bằng `tools/treasures.py`. Đổi xong phải mở lại game. |
 | `subtitlesAbove` | Phụ đề không che thanh đói | Cửa sổ nhỏ mà khung phụ đề âm thanh đè lên thanh đói, thanh nước thì khung tự dời lên trên. |
 | `hudSaver` | Đỡ tải giao diện | Lúc đang chơi, thanh đồ, máu, bản đồ nhỏ… dựng lại khoảng 30 lần mỗi giây thay vì mỗi khung hình. Các màn hình mở lên thì như thường. |
 | `villageBooks` | Sách theo vùng | Thủ thư mỗi vùng bán sách phù phép riêng; Thủ thư bậc thầy luôn có đặc sản của vùng ở cấp cao nhất. Thỉnh thoảng có sách vùng khác, giá gấp đôi. Đổi xong phải mở lại game; dân làng đã giao dịch thì giữ nguyên. |
